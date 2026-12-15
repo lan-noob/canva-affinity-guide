@@ -590,7 +590,7 @@
         label: "J 區：上方主選單列",
         items: [
           { name: "Vector > Image Trace（影像描圖）", key: "J 區 Vector 選單", ai: "對應 Ai：影像描圖 (Image Trace)", desc: "選取點陣圖片後，從上方 Vector 選單執行 Image Trace，自動將圖片轉換為可編輯的向量曲線。", l: 29.2, t: 14.1, w: 4.4, h: 2.5 },
-          { name: "Layer > Expand Stroke（外框筆畫）", key: "J 區 Layer 選單", ai: "對應 Ai：物件 > 路徑 > 外框筆畫 (Outline Stroke)", desc: "將任何線條筆畫轉換為封閉的向量填色外框，方便進一步進行布林運算或造型微調。", l: 36.8, t: 14.1, w: 4.2, h: 2.5 },
+          { name: "Layer > Expand Stroke（外框筆畫）", key: "Layer / Vector > Expand Stroke", ai: "對應 Ai：物件 > 路徑 > 外框筆畫 (Outline Stroke)", desc: "操作步驟：① 先用 Move Tool (V) 或 Node Tool (A) 選取帶有筆畫的線條/形狀 → ② 點擊上方主選單「Layer」（或依工作區位於「Vector」）→ ③ 在下拉選單點選「Expand Stroke（展開筆畫）」。即可將筆畫轉為封閉的填色向量外框（若同時有填色與筆畫，會自動拆分為獨立外框圖層），方便後續布林運算。", l: 36.8, t: 14.1, w: 4.2, h: 2.5 },
           { name: "Layer > Convert to Curves（建立外框）", key: "Ctrl/Cmd + Enter", ai: "對應 Ai：文字 > 建立外框 (Shift+Ctrl+O)", desc: "將文字或參數化幾何形狀轉換為可自由編輯節點的向量曲線。", l: 36.8, t: 14.1, w: 4.2, h: 2.5 },
           { name: "View / Window（自訂工具列與面板開關）", key: "J 區 View / Window", ai: "對應 Ai：檢視 / 視窗選單", desc: "透過 View > Customize 自訂主工具列與左側工具面板；若遺失右側面板可至 Window > Panels > Reset 一鍵還原。", l: 41.2, t: 14.1, w: 8.5, h: 2.5 }
         ]
@@ -651,7 +651,7 @@
       { cat: "select", z: "F", idx: 2,  ai: "直接選取工具 (Direct Selection)", af: "Node Tool", key: "A / 左側 F3", note: "編輯錨點與手把；直接拖曳線段即可彎曲，免切換曲率工具。" },
       { cat: "shape",  z: "C", idx: 1,  ai: "路徑管理員 (Pathfinder)", af: "Geometry / Compound", key: "上方 C2", note: "直接點擊為破壞性布林運算；按住 Alt/Option 點擊可建立非破壞性複合形狀。" },
       { cat: "shape",  z: "F", idx: 4,  ai: "形狀建立程式 (Shift+M)", af: "Shape Builder Tool", key: "S / 左側 F5", note: "選取重疊形狀後按 S，選擇 + 或 - 拖曳合併或減去區域。" },
-      { cat: "shape",  z: "J", idx: 1,  ai: "外框筆畫 (Outline Stroke)", af: "Expand Stroke", key: "J2 Layer 選單", note: "Layer > Expand Stroke，將線條筆畫轉換為封閉的向量填色外框。" },
+      { cat: "shape",  z: "J", idx: 1,  ai: "外框筆畫 (Outline Stroke)", af: "Expand Stroke", key: "Layer > Expand Stroke", note: "選取線條後，點上方「Layer」（或「Vector」）→ 點選「Expand Stroke（展開筆畫）」，即可轉為封閉填色外框。" },
       { cat: "shape",  z: "J", idx: 2,  ai: "建立外框 (Shift+Ctrl+O)", af: "Convert to Curves", key: "J3 / Ctrl+Enter", note: "將文字或參數形狀轉為可自由編輯節點的向量曲線。" },
       { cat: "mask",   z: "G", idx: 1,  ai: "剪裁遮色片 (Ctrl+7)", af: "圖層巢狀拖曳 / Mask", key: "右側 G2 Layers", note: "將圖片拖曳至形狀圖層內層縮排處，或右鍵選 Mask to Below。" },
       { cat: "color",  z: "F", idx: 10, ai: "即時上色油漆桶 (K)", af: "Vector Flood Fill", key: "R / 左側 F11", note: "點擊任何線稿封閉區域，自動填色並產生獨立向量形狀。" },
