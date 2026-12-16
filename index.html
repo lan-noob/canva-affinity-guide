@@ -37,6 +37,40 @@
       padding: 28px 32px;
       margin-bottom: 22px;
     }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px;
+      border-radius: 999px;
+    }
+    .lang-btn {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .lang-btn:hover { color: var(--text); }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--accent-2), var(--accent));
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(0,196,204,0.3);
+    }
     .badge {
       display: inline-block;
       padding: 4px 12px;
@@ -46,7 +80,6 @@
       background: rgba(0,196,204,0.18);
       color: var(--accent);
       border: 1px solid rgba(0,196,204,0.4);
-      margin-bottom: 10px;
     }
     .hero h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
     .hero p { color: var(--muted); max-width: 900px; font-size: 15px; }
@@ -363,33 +396,28 @@
 <body>
   <div class="container">
     <header class="hero">
-      <div class="badge">OFFICIAL SCREENSHOTS • 2026</div>
-      <h1>Canva Affinity 互動式使用者教學指南</h1>
-      <p>專為具備 <strong>Adobe Illustrator (Ai)</strong> 基礎經驗的設計師打造。全面採用 <strong>Affinity 官方實景截圖</strong>，支援切換 <strong>A～J 十大介面分區</strong>，逐一圈選每個按鈕位置並對照 Ai 功能。</p>
+      <div class="hero-top">
+        <div class="badge" id="heroBadge">OFFICIAL SCREENSHOTS • 2026</div>
+        <div class="lang-switch" role="group" aria-label="GUI 語系切換">
+          <button class="lang-btn active" type="button" data-lang="zh-TW">🇹🇼 繁體中文 GUI</button>
+          <button class="lang-btn" type="button" data-lang="en">🇺🇸 English GUI</button>
+        </div>
+      </div>
+      <h1 id="heroTitle">Canva Affinity 互動式使用者教學指南</h1>
+      <p id="heroDesc">專為具備 <strong>Adobe Illustrator (Ai)</strong> 基礎經驗的設計師打造。全面採用 <strong>Affinity 官方實景截圖</strong>，支援切換 <strong>A～J 十大介面分區</strong> 與 <strong>繁體中文補丁 / 英文原版 GUI 雙語系</strong>，逐一圈選每個按鈕位置並對照 Ai 功能。</p>
       <nav class="nav-tabs">
-        <button class="tab-btn active" data-tab="explorer">1. 官方介面 A–J 全區域按鍵實景圈選</button>
-        <button class="tab-btn" data-tab="insights">2. 操作差異、優劣勢比較與官方來源</button>
+        <button class="tab-btn active" data-tab="explorer" id="tabExplorerBtn">1. 官方介面 A–J 全區域按鍵實景圈選</button>
+        <button class="tab-btn" data-tab="insights" id="tabInsightsBtn">2. 操作差異、優劣勢比較與官方來源</button>
       </nav>
     </header>
 
     <!-- TAB 1: A-J FULL ZONE EXPLORER -->
     <section id="explorer" class="section active">
-      <h2>官方介面 A–J 全區域按鍵實景圈選</h2>
-      <p class="sub">點選下方 <strong>A–J 官方介面分區總覽</strong> 切換工作區，右側收合式選單將同步顯示該區按鍵，點擊即可展開說明並於左側實景截圖精準圈選（點擊截圖可全螢幕放大）。</p>
+      <h2 id="explorerTitle">官方介面 A–J 全區域按鍵實景圈選</h2>
+      <p class="sub" id="explorerSub">點選下方 <strong>A–J 官方介面分區總覽</strong> 切換工作區，右側收合式選單將同步顯示該區按鍵，點擊即可展開說明並於左側實景截圖精準圈選（點擊截圖可全螢幕放大）。</p>
 
       <!-- 頂部凍結列：僅展開目前檢視的分區，其餘收合為字母按鈕 -->
-      <div class="overview-grid" id="zoneHeaderGrid">
-        <div class="ov-item" data-jump="A" title="A（最左上）：Affinity 主畫面 / 帳戶按鈕"><strong>A</strong><span class="ov-detail">（最左上）：Affinity 主畫面 / 帳戶按鈕</span></div>
-        <div class="ov-item" data-jump="B" title="B（左上）：Studio 切換列"><strong>B</strong><span class="ov-detail">（左上）：Studio 切換列（Vector / Pixel / Layout / Canva AI）</span></div>
-        <div class="ov-item" data-jump="C" title="C（上方）：主工具列"><strong>C</strong><span class="ov-detail">（上方）：主工具列（Geometry 布林運算、對齊、貼齊）</span></div>
-        <div class="ov-item" data-jump="D" title="D（右上）：快速匯出按鈕"><strong>D</strong><span class="ov-detail">（右上）：快速匯出按鈕（Export PNG 等）</span></div>
-        <div class="ov-item" data-jump="E" title="E（次上方）：情境工具列"><strong>E</strong><span class="ov-detail">（次上方）：情境工具列（隨選取工具動態改變，同 Ai 控制列）</span></div>
-        <div class="ov-item" data-jump="F" title="F（左側）：左側工具面板"><strong>F</strong><span class="ov-detail">（左側）：左側工具面板（15 項核心向量工具）</span></div>
-        <div class="ov-item" data-jump="G" title="G（右側）：工作室面板"><strong>G</strong><span class="ov-detail">（右側）：工作室面板（Colour / Swatches / Layers / Transform）</span></div>
-        <div class="ov-item" data-jump="H" title="H（中央）：畫布工作區域"><strong>H</strong><span class="ov-detail">（中央）：畫布工作區域與文件分頁</span></div>
-        <div class="ov-item" data-jump="I" title="I（底部）：底部狀態列"><strong>I</strong><span class="ov-detail">（底部）：頁面導覽與即時快捷鍵提示狀態列</span></div>
-        <div class="ov-item" data-jump="J" title="J（最上方）：系統主選單列"><strong>J</strong><span class="ov-detail">（最上方）：系統主選單列（File / Vector / Layer / Window）</span></div>
-      </div>
+      <div class="overview-grid" id="zoneHeaderGrid"></div>
 
       <div class="explorer-split">
         <div>
@@ -413,20 +441,20 @@
 
       <!-- 整併：Adobe Illustrator → Canva Affinity 快速對照表 -->
       <div style="margin-top:36px;padding-top:28px;border-top:1px solid var(--border);">
-        <h2>Adobe Illustrator → Canva Affinity 快速功能對照表</h2>
-        <p class="sub">輸入 Ai 功能名稱或快捷鍵快速查詢；<strong>點擊任一列</strong>即可自動捲動並於上方官方實景截圖中圈選該工具位置。</p>
+        <h2 id="tableTitle">Adobe Illustrator → Canva Affinity 快速功能對照表</h2>
+        <p class="sub" id="tableSub">輸入 Ai 功能名稱或快速鍵快速查詢；<strong>點擊任一列</strong>即可自動捲動並於上方官方實景截圖中圈選該工具位置。</p>
         <div class="filter-bar">
-          <input type="text" id="searchInput" class="search-input" placeholder="搜尋 Ai 功能、Affinity 工具或快捷鍵..." />
-          <button class="cat-btn active" data-cat="all">全部</button>
-          <button class="cat-btn" data-cat="select">選取與節點</button>
-          <button class="cat-btn" data-cat="shape">路徑與造型</button>
-          <button class="cat-btn" data-cat="mask">遮罩與圖層</button>
-          <button class="cat-btn" data-cat="color">上色與描圖</button>
+          <input type="text" id="searchInput" class="search-input" placeholder="搜尋 Ai 功能、Affinity 工具或快速鍵..." />
+          <button class="cat-btn active" data-cat="all" id="catAll">全部</button>
+          <button class="cat-btn" data-cat="select" id="catSelect">選取與錨點</button>
+          <button class="cat-btn" data-cat="shape" id="catShape">路徑與造型</button>
+          <button class="cat-btn" data-cat="mask" id="catMask">遮色片與圖層</button>
+          <button class="cat-btn" data-cat="color" id="catColor">上色與描圖</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th style="width:24%;">Adobe Illustrator</th><th style="width:22%;">Canva Affinity</th><th style="width:16%;">位置 / 快捷鍵</th><th>操作方法與重點</th></tr>
+              <tr><th style="width:24%;" id="thAi">Adobe Illustrator</th><th style="width:22%;" id="thAf">Canva Affinity</th><th style="width:16%;" id="thKey">位置 / 快速鍵</th><th id="thNote">操作方法與重點</th></tr>
             </thead>
             <tbody id="translatorBody"></tbody>
           </table>
@@ -436,47 +464,14 @@
 
     <!-- TAB 2: GOTCHAS + COMPARE + SOURCES (整併為一頁) -->
     <section id="insights" class="section">
-      <h2>Ai 老手最容易卡關的 4 個操作差異</h2>
-      <p class="sub">提前了解這四個思維轉換，能幫你省下 80% 的摸索時間。</p>
-      <div class="cards-2" style="margin-bottom:32px;">
-        <div class="card"><h3>1. 剪裁遮色片改用「圖層拖曳」</h3><p>Ai 習慣按 <span class="kbd">Ctrl+7</span>；Affinity 則在右側 <strong>Layers 面板（G 區）</strong>操作：把圖片拖進形狀下方出現<strong>縮排藍線</strong>即為剪裁（Clipping），或按右鍵選 <strong>Mask to Below</strong>。</p></div>
-        <div class="card"><h3>2. 文字工具明確分為兩種</h3><p><strong>Artistic Text（藝術文字）</strong>拉動控制點會等比縮放字級，適合標題；<strong>Frame Text（框文字）</strong>拉動外框只改變文字框範圍並自動換行，適合段落。</p></div>
-        <div class="card"><h3>3. 按住 Alt 鍵開啟非破壞性布林運算</h3><p>上方主工具列（C 區）的 Geometry 預設為破壞性合併；按住 <span class="kbd">Alt</span> / <span class="kbd">Option</span> 再點擊即可建立<strong>非破壞性 Compound 複合形狀</strong>。</p></div>
-        <div class="card"><h3>4. 免開 Photoshop 即可混合點陣筆刷</h3><p>在 Vector Studio 畫完形狀後，點擊左上角（B 區）切換至 <strong>Pixel Studio</strong>，即可在向量形狀內層直接刷上柔邊陰影或水彩質感。</p></div>
-      </div>
+      <h2 id="gotchaTitle">Ai 老手最容易卡關的 4 個操作差異</h2>
+      <p class="sub" id="gotchaSub">提前了解這四個思維轉換，能幫你省下 80% 的摸索時間。</p>
+      <div class="cards-2" style="margin-bottom:32px;" id="gotchaCards"></div>
 
-      <h2>Canva Affinity vs. Adobe Illustrator 優劣勢比較與官方資料來源</h2>
-      <p class="sub">完整優劣勢分析與本教學指南所有官方截圖、文件之參考超連結。</p>
-      <div class="cards-2" style="margin-bottom:20px;">
-        <div class="card good">
-          <h3>✅ 優於 Adobe Illustrator 的地方</h3>
-          <ul>
-            <li><strong>三合一無縫工作流</strong>：Vector + Pixel + Layout 整合於單一視窗，免反覆轉檔。</li>
-            <li><strong>極致流暢效能</strong>：開啟迅速、硬體加速縮放流暢，對一般筆電極友善。</li>
-            <li><strong>核心免費無訂閱壓力</strong>：個人核心功能免費（進階 AI 雲端功能才需 Canva 付費）。</li>
-            <li><strong>非破壞性編輯直覺</strong>：智慧幾何形狀、Alt 即時複合形狀與獨立透明度工具。</li>
-            <li><strong>Canva Brand Kits 整合</strong>：直接取用雲端品牌色票與字體資產。</li>
-          </ul>
-        </div>
-        <div class="card warn">
-          <h3>⚠️ 目前不足或弱於 Adobe Illustrator 的地方</h3>
-          <ul>
-            <li><strong>無法原生儲存 `.ai` 檔</strong>：可開啟含 PDF 相容資料的 `.ai` 並輸出 PDF/SVG，但若印刷廠硬性要求可編輯 `.ai` 檔仍以 Ai 為準。</li>
-            <li><strong>高階印前分色工具</strong>：Ai 的分色預覽與特殊油墨疊印管理在商業包裝印刷仍更成熟。</li>
-            <li><strong>第三方外掛生態系</strong>：Ai 擁有龐大外掛市集與腳本自動化，Affinity 外掛資源仍較少。</li>
-            <li><strong>特化向量深度</strong>：極複雜影像描圖、漸層網格與 3D 向量材質工具仍以 Ai 較深厚。</li>
-          </ul>
-        </div>
-      </div>
-      <div class="card">
-        <h3>🔗 官方截圖與參考資料來源（皆可點擊驗證）</h3>
-        <ul>
-          <li><strong>Affinity 官方主介面實景截圖</strong>：<a href="https://www.affinity.studio/help/workspace-interface/" target="_blank">https://www.affinity.studio/help/workspace-interface/</a></li>
-          <li><strong>Affinity 官方左側工具面板說明</strong>：<a href="https://www.affinity.studio/help/panels-tools-panel/" target="_blank">https://www.affinity.studio/help/panels-tools-panel/</a></li>
-          <li><strong>Affinity 官方 Studios 切換架構說明</strong>：<a href="https://www.affinity.studio/help/workspace-about-studios/" target="_blank">https://www.affinity.studio/help/workspace-about-studios/</a></li>
-          <li><strong>Affinity 官方 Vector Studio 說明</strong>：<a href="https://www.affinity.studio/help/workspace-vector-studio/" target="_blank">https://www.affinity.studio/help/workspace-vector-studio/</a></li>
-        </ul>
-      </div>
+      <h2 id="compareTitle">Canva Affinity vs. Adobe Illustrator 優劣勢比較與官方資料來源</h2>
+      <p class="sub" id="compareSub">完整優劣勢分析與本教學指南所有官方截圖、文件之參考超連結。</p>
+      <div class="cards-2" style="margin-bottom:20px;" id="compareCards"></div>
+      <div class="card" id="sourcesCard"></div>
     </section>
   </div>
 
@@ -505,100 +500,345 @@
       });
     });
 
-    const zones = {
-      A: {
-        label: "A 區：主畫面",
-        items: [
-          { name: "Affinity 主畫面 / 帳戶按鈕", key: "最左上角", ai: "對應 Ai：左上角 Home 主畫面圖示", desc: "點擊返回首頁瀏覽近期檔案、範本、Canva 雲端專案或管理帳戶設定。", l: 7.2, t: 16.9, w: 2.5, h: 3.3 }
+    let currentLang = localStorage.getItem('affinity_guide_lang') === 'en' ? 'en' : 'zh-TW';
+    let currentZone = 'B';
+    let currentItemIdx = 0;
+
+    const i18n = {
+      'zh-TW': {
+        pageTitle: 'Canva Affinity 互動式使用者教學指南（繁體中文 GUI）',
+        badge: '繁體中文 GUI（Ai 術語版）• 2026',
+        heroTitle: 'Canva Affinity 互動式使用者教學指南',
+        heroDesc: '專為具備 <strong>Adobe Illustrator (Ai)</strong> 基礎經驗的設計師打造。全面採用 <strong>Affinity 官方實景截圖</strong>，支援切換 <strong>A～J 十大介面分區</strong>，並可於右上角即時切換 <strong>繁體中文 GUI 補丁 / 英文原版介面</strong> 術語對照。',
+        tabExplorer: '1. 官方介面 A–J 全區域按鍵實景圈選',
+        tabInsights: '2. 操作差異、優劣勢比較與官方來源',
+        explorerTitle: '官方介面 A–J 全區域按鍵實景圈選（繁體中文 GUI 術語）',
+        explorerSub: '點選下方 <strong>A–J 官方介面分區總覽</strong> 切換工作區，右側收合式選單將同步顯示該區按鍵（對齊繁體中文補丁詞庫），點擊即可展開說明並於左側實景截圖精準圈選（點擊截圖可全螢幕放大）。',
+        tableTitle: 'Adobe Illustrator → Canva Affinity 快速功能對照表',
+        tableSub: '輸入 Ai 功能名稱或快速鍵快速查詢；<strong>點擊任一列</strong>即可自動捲動並於上方官方實景截圖中圈選該工具位置。',
+        searchPlaceholder: '搜尋 Ai 功能、Affinity 繁中工具或快速鍵...',
+        cats: { all: '全部', select: '選取與錨點', shape: '路徑與造型', mask: '遮色片與圖層', color: '上色與描圖' },
+        th: { ai: 'Adobe Illustrator', af: 'Canva Affinity（繁中 GUI）', key: '位置 / 快速鍵', note: '操作方法與重點' },
+        keyLabel: '預設快速鍵 / 位置：',
+        countFmt: (n) => `（共 ${n} 項）`,
+        emptyRow: '找不到符合的功能。',
+        rowTitle: '點擊於上方實景截圖圈選定位',
+        gotchaTitle: 'Ai 老手最容易卡關的 4 個操作差異',
+        gotchaSub: '提前了解這四個思維轉換，能幫你省下 80% 的摸索時間。',
+        gotchas: [
+          { title: '1. 剪裁遮色片改用「圖層拖曳」', body: 'Ai 習慣按 <span class="kbd">Ctrl+7</span>；Affinity 則在右側 <strong>圖層面板（G 區）</strong>操作：把圖片拖進形狀下方出現<strong>縮排藍線</strong>即為剪裁遮色片，或按右鍵選 <strong>遮色片至下方圖層</strong>。' },
+          { title: '2. 文字工具明確分為兩種', body: '<strong>文字工具（藝術文字）</strong>拉動控制點會等比縮放字級，適合標題；<strong>區域文字工具（文字框）</strong>拉動外框只改變文字框範圍並自動換行，適合段落。' },
+          { title: '3. 按住 Alt 鍵開啟非破壞性路徑管理員', body: '上方主工具列（C 區）的<strong>路徑管理員</strong>預設為破壞性合併；按住 <span class="kbd">Alt</span> / <span class="kbd">Option</span> 再點擊即可建立<strong>非破壞性複合形狀</strong>。' },
+          { title: '4. 免開 Photoshop 即可混合點陣筆刷', body: '在<strong>向量工作室</strong>畫完形狀後，點擊左上角（B 區）切換至<strong>像素工作室</strong>，即可在向量形狀內層直接刷上柔邊陰影或水彩質感。' }
+        ],
+        compareTitle: 'Canva Affinity vs. Adobe Illustrator 優劣勢比較與官方資料來源',
+        compareSub: '完整優劣勢分析與本教學指南所有官方截圖、文件之參考超連結。',
+        prosTitle: '✅ 優於 Adobe Illustrator 的地方',
+        pros: [
+          '<strong>三合一無縫工作流</strong>：向量 + 像素 + 排版整合於單一視窗，免反覆轉檔。',
+          '<strong>極致流暢效能</strong>：開啟迅速、硬體加速縮放流暢，對一般筆電極友善。',
+          '<strong>核心免費無訂閱壓力</strong>：個人核心功能免費（進階 AI 雲端功能才需 Canva 付費）。',
+          '<strong>非破壞性編輯直覺</strong>：智慧幾何形狀、Alt 即時複合形狀與獨立透明度工具。',
+          '<strong>Canva 品牌工具組整合</strong>：直接取用雲端品牌色票與字體資產。'
+        ],
+        consTitle: '⚠️ 目前不足或弱於 Adobe Illustrator 的地方',
+        cons: [
+          '<strong>無法原生儲存 `.ai` 檔</strong>：可開啟含 PDF 相容資料的 `.ai` 並轉存 PDF/SVG，但若印刷廠硬性要求可編輯 `.ai` 檔仍以 Ai 為準。',
+          '<strong>高階印前分色工具</strong>：Ai 的分色預視與特別色套印管理在商業包裝印刷仍更成熟。',
+          '<strong>第三方增效模組生態系</strong>：Ai 擁有龐大外掛市集與腳本自動化，Affinity 外掛資源仍較少。',
+          '<strong>特化向量深度</strong>：極複雜影像描圖、漸層網格與 3D 向量材質工具仍以 Ai 較深厚。'
+        ],
+        sourcesTitle: '🔗 官方截圖與參考資料來源（皆可點擊驗證）',
+        sources: [
+          ['Affinity 官方主介面實景截圖', 'https://www.affinity.studio/help/workspace-interface/'],
+          ['Affinity 官方左側工具面板說明', 'https://www.affinity.studio/help/panels-tools-panel/'],
+          ['Affinity 官方 Studios 切換架構說明', 'https://www.affinity.studio/help/workspace-about-studios/'],
+          ['Affinity 官方 Vector Studio 說明', 'https://www.affinity.studio/help/workspace-vector-studio/']
+        ],
+        zoneOverview: {
+          A: '（最左上）：Affinity 主畫面 / 帳戶按鈕',
+          B: '（左上）：工作室切換列（向量 / 像素 / 排版 / Canva AI）',
+          C: '（上方）：主工具列（路徑管理員、對齊、貼齊）',
+          D: '（右上）：快速轉存按鈕（轉存 PNG 等）',
+          E: '（次上方）：控制列（隨選取工具動態改變，同 Ai 控制列）',
+          F: '（左側）：左側工具列（15 項核心向量工具）',
+          G: '（右側）：工作室面板（色彩 / 色票 / 圖層 / 變形）',
+          H: '（中央）：畫布工作區域與文件分頁',
+          I: '（底部）：頁面導覽與即時快速鍵提示狀態列',
+          J: '（最上方）：系統主選單列（檔案 / 向量 / 圖層 / 視窗）'
+        },
+        zones: {
+          A: {
+            label: 'A 區：主畫面',
+            items: [
+              { name: 'Affinity 主畫面 / 帳戶按鈕', key: '最左上角', ai: '對應 Ai：左上角 Home 主畫面圖示', desc: '點擊返回首頁瀏覽近期檔案、範本、Canva 雲端專案或管理帳戶設定。', l: 7.2, t: 16.9, w: 2.5, h: 3.3 }
+            ]
+          },
+          B: {
+            label: 'B 區：工作室切換列',
+            items: [
+              { name: '向量工作室（Vector Studio）', key: 'B 區第 1 鈕', ai: '對應軟體：Adobe Illustrator', desc: '切換至向量繪圖環境，提供鋼筆、直接選取、形狀建立、幾何造型與向量筆刷。', l: 9.7, t: 17.0, w: 4.8, h: 3.1 },
+              { name: '像素工作室（Pixel Studio）', key: 'B 區第 2 鈕', ai: '對應軟體：Adobe Photoshop', desc: '免轉檔直接切換至點陣修圖環境，可在向量形狀內層刷上柔邊陰影或水彩質感。', l: 14.6, t: 17.0, w: 4.2, h: 3.1 },
+              { name: '排版工作室（Layout Studio）', key: 'B 區第 3 鈕', ai: '對應軟體：Adobe InDesign', desc: '切換至多頁出版排版環境，管理跨頁、主版頁面與長文件文字流。', l: 18.8, t: 17.0, w: 4.6, h: 3.1 },
+              { name: 'Canva AI 工作室（雲端 AI）', key: 'B 區第 4 鈕', ai: '對應功能：Adobe Firefly 生成式 AI', desc: '整合 Canva AI 生成填色、智慧選取、背景移除與文字轉圖片功能。', l: 23.4, t: 17.0, w: 5.5, h: 3.1 }
+            ]
+          },
+          C: {
+            label: 'C 區：上方主工具列',
+            items: [
+              { name: '檢視模式與輔助顯示切換', key: 'C 區左側', ai: '對應 Ai：檢視模式 / 預視切換', desc: '快速切換向量預視、像素預視、外框模式與工作區域輔助線。', l: 31.6, t: 17.0, w: 4.4, h: 3.1 },
+              { name: '路徑管理員（加/減/交集/分割）', key: 'Alt 點擊＝複合', ai: '對應 Ai：路徑管理員 (Pathfinder)', desc: '直接點擊為破壞性合併；按住 Alt/Option 再點擊可建立非破壞性複合形狀。', l: 61.2, t: 17.0, w: 8.6, h: 3.1 },
+              { name: '物件排列、翻轉與對齊', key: 'C 區中右', ai: '對應 Ai：排列順序與對齊面板', desc: '調整物件前後圖層順序、水平/垂直翻轉、旋轉 90 度與精準對齊均分。', l: 70.0, t: 17.0, w: 6.6, h: 3.1 },
+              { name: '貼齊（磁鐵）與插入目標', key: 'C 區右側', ai: '對應 Ai：智慧型參考線 (Ctrl+U) / 內部繪圖', desc: '開啟磁鐵貼齊參考線，並可切換「插入物件內部 / 後方 / 頂層」繪製模式。', l: 76.8, t: 17.0, w: 5.5, h: 3.1 }
+            ]
+          },
+          D: {
+            label: 'D 區：快速轉存',
+            items: [
+              { name: '快速轉存按鈕（轉存 PNG 等）', key: 'Ctrl/Cmd+Alt+Shift+S', ai: '對應 Ai：檔案 > 轉存 (Export)', desc: '一鍵快速轉存 PNG、SVG、PDF、JPG 等常用格式，點擊右側箭頭可自訂轉存預設集。', l: 85.8, t: 16.9, w: 6.3, h: 3.3 }
+            ]
+          },
+          E: {
+            label: 'E 區：控制列（情境工具列）',
+            items: [
+              { name: '遮色片 / 選取範圍快速轉換', key: 'E 區最左', ai: '對應 Ai：剪裁遮色片 / 選取轉換', desc: '使用鋼筆繪製完封閉路徑後，可一鍵將路徑轉為遮色片或選取範圍。', l: 7.4, t: 20.5, w: 8.8, h: 2.9 },
+              { name: '填色與筆畫色塊', key: 'E 區中左', ai: '對應 Ai：控制列填色與筆畫', desc: '快速點擊修改目前選取物件的填色與外框筆畫顏色，支援純色與漸層。', l: 16.5, t: 20.5, w: 6.0, h: 2.9 },
+              { name: '筆畫粗細與樣式 (1 pt)', key: 'E 區中央', ai: '對應 Ai：控制列筆畫粗細', desc: '調整線條寬度（pt/px）、端點樣式、虛線與筆壓曲線。', l: 22.8, t: 20.5, w: 7.6, h: 2.9 },
+              { name: '鋼筆繪製模式切換', key: 'E 區中右', ai: '對應 Ai：鋼筆 / 曲率 / 直線模式', desc: '在鋼筆（標準貝茲）、智慧平滑、多邊形與直線模式間切換。', l: 30.8, t: 20.5, w: 7.5, h: 2.9 },
+              { name: '路徑動作與錨點貼齊設定', key: 'E 區右側', ai: '對應 Ai：錨點轉換與連結路徑', desc: '提供反轉曲線、自動封閉曲線、保留選取與精準錨點貼齊選項。', l: 38.6, t: 20.5, w: 15.0, h: 2.9 }
+            ]
+          },
+          F: {
+            label: 'F 區：左側工具列',
+            items: [
+              { name: '移動工具（選取工具）', key: 'V', ai: '對應 Ai：選取工具（黑箭頭）', desc: '選取、移動、縮放、旋轉與傾斜物件。雙擊向量曲線物件會自動切換至直接選取工具。', l: 6.8, t: 23.8, w: 3.3, h: 4.4 },
+              { name: '工作區域工具', key: '無預設', ai: '對應 Ai：工作區域工具 (Shift+O)', desc: '新增、調整或管理多個工作區域（畫板）。', l: 6.8, t: 26.8, w: 3.3, h: 4.4 },
+              { name: '直接選取工具（錨點工具）', key: 'A', ai: '對應 Ai：直接選取工具（白箭頭）', desc: '編輯個別錨點與貝茲曲線手把；直接拖曳線段即可彎曲，免切換曲率工具。', l: 6.8, t: 29.8, w: 3.3, h: 4.4 },
+              { name: '圓角工具 / 輪廓工具', key: 'C / O', ai: '對應 Ai：即時圓角 / 偏移路徑', desc: '非破壞性拉出單一尖角圓角，或即時向外/向內偏移外框輪廓。', l: 6.8, t: 32.8, w: 3.3, h: 4.4 },
+              { name: '形狀建立工具', key: 'S', ai: '對應 Ai：形狀建立程式 (Shift+M)', desc: '選取多個重疊形狀後，直接拖曳即可直覺合併或減去重疊區域。', l: 6.8, t: 35.8, w: 3.3, h: 4.4 },
+              { name: '鋼筆工具', key: 'P', ai: '對應 Ai：鋼筆工具 (P)', desc: '繪製精準直線、封閉形狀與貝茲曲線，支援鋼筆 / 智慧 / 多邊形 / 直線模式。', l: 6.8, t: 38.8, w: 3.3, h: 4.4 },
+              { name: '鉛筆工具 / 筆刷工具', key: 'N / B', ai: '對應 Ai：鉛筆工具 / 筆刷工具', desc: '手繪自由向量路徑與具筆壓感應的向量筆刷。', l: 6.8, t: 41.8, w: 3.3, h: 4.4 },
+              { name: '美工刀工具', key: 'K', ai: '對應 Ai：美工刀 / 剪刀工具', desc: '直接劃過向量形狀或路徑將其切開為獨立物件。', l: 6.8, t: 44.8, w: 3.3, h: 4.4 },
+              { name: '漸層工具（填色工具）', key: 'G', ai: '對應 Ai：漸層工具 (G)', desc: '在物件上直接拉出線性、放射狀、橢圓或錐形漸層，亦可套用點陣圖材質填色。', l: 6.8, t: 47.8, w: 3.3, h: 4.4 },
+              { name: '幾何形狀群組', key: 'M / U', ai: '對應 Ai：矩形 / 圓形 / 星形工具', desc: '內建 20+ 種可隨時調整參數的智慧幾何形狀（齒輪、星形、圓角矩形等）。', l: 6.8, t: 50.8, w: 3.3, h: 4.4 },
+              { name: '向量即時上色工具', key: 'R', ai: '對應 Ai：即時上色油漆桶 (K)', desc: '點擊線稿中的任何封閉區域，自動填色並生成獨立向量形狀。', l: 6.8, t: 53.8, w: 3.3, h: 4.4 },
+              { name: '文字工具 / 區域文字工具', key: 'T', ai: '對應 Ai：文字工具 (T)', desc: '區分為標題用文字工具（拉框等比縮放）與段落用區域文字工具（自動換行）。', l: 6.8, t: 56.8, w: 3.3, h: 4.4 },
+              { name: '置入圖片 / 裁切工具', key: '無預設', ai: '對應 Ai：置入圖片 / 裁切圖片', desc: '置入外部圖片並進行非破壞性向量裁切。', l: 6.8, t: 59.8, w: 3.3, h: 6.8 },
+              { name: '滴管工具', key: 'I', ai: '對應 Ai：滴管工具 (I)', desc: '吸取畫布或螢幕上任意位置的顏色並套用至填色或筆畫。', l: 6.8, t: 68.8, w: 3.3, h: 4.4 },
+              { name: '手形工具 / 縮放顯示工具', key: 'H / Z', ai: '對應 Ai：手形工具 (H) / 縮放顯示 (Z)', desc: '平移畫布與流暢硬體加速縮放（按住快速鍵不放可暫時切換，放開即還原）。', l: 6.8, t: 71.8, w: 3.3, h: 6.4 }
+            ]
+          },
+          G: {
+            label: 'G 區：右側工作室面板',
+            items: [
+              { name: '色彩 / 色票 / 筆畫 / 外觀', key: 'G 區上層', ai: '對應 Ai：色彩、色票、筆畫與外觀面板', desc: '內建色輪、互補色/類似色配色建議、Canva 品牌色票，以及多重筆畫外觀疊加。', l: 77.6, t: 23.2, w: 15.3, h: 35.8 },
+              { name: '圖層 / 效果 / 樣式（核心面板）', key: 'G 區中層', ai: '對應 Ai：圖層面板 + 圖層樣式', desc: 'Affinity 最核心面板！透過拖曳圖層父子縮排完成剪裁遮色片，底部可一鍵加效果陰影與遮色片。', l: 77.6, t: 59.4, w: 15.3, h: 12.6 },
+              { name: '變形 / 導覽器 / 步驟記錄', key: 'G 區下層', ai: '對應 Ai：變形面板 + 導覽器 + 步驟記錄', desc: '精準輸入 X/Y/W/H/旋轉數值，並透過步驟記錄拉桿隨時回溯任意歷史操作。', l: 77.6, t: 72.4, w: 15.3, h: 11.4 }
+            ]
+          },
+          H: {
+            label: 'H 區：畫布工作區域',
+            items: [
+              { name: '文件分頁與中央畫布', key: 'Tab 隱藏面板', ai: '對應 Ai：文件分頁與工作區域檢視', desc: '支援多文件分頁切換與數百萬倍硬體加速縮放；按 Tab 鍵可一鍵隱藏四周面板進入全螢幕。', l: 28.0, t: 23.5, w: 32.0, h: 59.5 }
+            ]
+          },
+          I: {
+            label: 'I 區：底部狀態列',
+            items: [
+              { name: '即時操作與快速鍵提示列', key: '最底部', ai: '對應 Ai：底部狀態列', desc: '動態顯示目前工具可用的滑鼠與鍵盤組合鍵提示（例如拖曳框選、Alt 拷貝、Shift 鎖定角度），非常適合新手邊做邊學。', l: 14.8, t: 83.8, w: 49.0, h: 2.6 }
+            ]
+          },
+          J: {
+            label: 'J 區：上方主選單列',
+            items: [
+              { name: '向量 > 影像描圖', key: 'J 區 向量選單', ai: '對應 Ai：影像描圖 (Image Trace)', desc: '選取點陣圖片後，從上方「向量」選單執行影像描圖，自動將圖片轉換為可編輯的向量曲線。', l: 29.2, t: 14.1, w: 4.4, h: 2.5 },
+              { name: '向量 > 外框筆畫', key: '向量 > 外框筆畫', ai: '對應 Ai：物件 > 路徑 > 外框筆畫', desc: '操作步驟：① 先用移動工具 (V) 或直接選取工具 (A) 選取帶有筆畫的線條/形狀 → ② 點擊上方主選單「向量」→ ③ 點選「外框筆畫」。即可將筆畫轉為封閉填色向量外框，方便後續路徑管理員運算。', l: 29.2, t: 14.1, w: 4.4, h: 2.5 },
+              { name: '圖層 > 建立外框', key: 'Ctrl/Cmd + Enter', ai: '對應 Ai：文字 > 建立外框 (Shift+Ctrl+O)', desc: '將文字或參數化幾何形狀轉換為可自由編輯錨點的向量曲線。', l: 36.8, t: 14.1, w: 4.2, h: 2.5 },
+              { name: '檢視 / 視窗（自訂工具列與面板）', key: 'J 區 檢視 / 視窗', ai: '對應 Ai：檢視 / 視窗選單', desc: '透過「檢視 > 自訂」調整主工具列與左側工具列；若遺失右側面板可至「視窗 > 面板 > 重設」一鍵還原。', l: 41.2, t: 14.1, w: 8.5, h: 2.5 }
+            ]
+          }
+        },
+        rows: [
+          { cat: 'select', z: 'F', idx: 0,  ai: '選取工具（黑箭頭）', af: '移動工具', key: 'V / 左側 F1', note: '選取、移動、旋轉與縮放物件，快速鍵與 Ai 相同。' },
+          { cat: 'select', z: 'F', idx: 2,  ai: '直接選取工具（白箭頭）', af: '直接選取工具', key: 'A / 左側 F3', note: '編輯錨點與手把；直接拖曳線段即可彎曲，免切換曲率工具。' },
+          { cat: 'shape',  z: 'C', idx: 1,  ai: '路徑管理員', af: '路徑管理員 / 複合形狀', key: '上方 C2', note: '直接點擊為破壞性布林運算；按住 Alt/Option 點擊可建立非破壞性複合形狀。' },
+          { cat: 'shape',  z: 'F', idx: 4,  ai: '形狀建立程式 (Shift+M)', af: '形狀建立工具', key: 'S / 左側 F5', note: '選取重疊形狀後按 S，選擇 + 或 - 拖曳合併或減去區域。' },
+          { cat: 'shape',  z: 'J', idx: 1,  ai: '外框筆畫', af: '外框筆畫', key: '向量 > 外框筆畫', note: '選取線條後，點上方「向量」選單 → 點選「外框筆畫」，即可轉為封閉填色外框。' },
+          { cat: 'shape',  z: 'J', idx: 2,  ai: '建立外框 (Shift+Ctrl+O)', af: '建立外框', key: 'J3 / Ctrl+Enter', note: '將文字或參數形狀轉為可自由編輯錨點的向量曲線。' },
+          { cat: 'mask',   z: 'G', idx: 1,  ai: '剪裁遮色片 (Ctrl+7)', af: '圖層巢狀拖曳 / 遮色片', key: '右側 G2 圖層', note: '將圖片拖曳至形狀圖層內層縮排處，或右鍵選「遮色片至下方圖層」。' },
+          { cat: 'color',  z: 'F', idx: 10, ai: '即時上色油漆桶 (K)', af: '向量即時上色工具', key: 'R / 左側 F11', note: '點擊任何線稿封閉區域，自動填色並產生獨立向量形狀。' },
+          { cat: 'color',  z: 'J', idx: 0,  ai: '影像描圖', af: '影像描圖', key: 'J1 向量選單', note: '向量 > 影像描圖，將點陣圖片自動轉換為向量曲線。' }
         ]
       },
-      B: {
-        label: "B 區：Studio 切換列",
-        items: [
-          { name: "Vector Studio（向量工作區）", key: "B 區第 1 鈕", ai: "對應軟體：Adobe Illustrator", desc: "切換至向量繪圖環境，提供鋼筆、節點、形狀建立、幾何造型與向量筆刷。", l: 9.7, t: 17.0, w: 4.8, h: 3.1 },
-          { name: "Pixel Studio（像素工作區）", key: "B 區第 2 鈕", ai: "對應軟體：Adobe Photoshop", desc: "免轉檔直接切換至點陣修圖環境，可在向量形狀內層刷上柔邊陰影或水彩質感。", l: 14.6, t: 17.0, w: 4.2, h: 3.1 },
-          { name: "Layout Studio（排版工作區）", key: "B 區第 3 鈕", ai: "對應軟體：Adobe InDesign", desc: "切換至多頁出版排版環境，管理跨頁、主版頁面與長文件文字流。", l: 18.8, t: 17.0, w: 4.6, h: 3.1 },
-          { name: "Canva AI Studio（雲端 AI）", key: "B 區第 4 鈕", ai: "對應功能：Adobe Firefly 生成式 AI", desc: "整合 Canva AI 生成填色、智慧選取、背景移除與文字轉圖片功能。", l: 23.4, t: 17.0, w: 5.5, h: 3.1 }
-        ]
-      },
-      C: {
-        label: "C 區：上方主工具列",
-        items: [
-          { name: "檢視模式與輔助顯示切換", key: "C 區左側", ai: "對應 Ai：檢視模式 / 預覽切換", desc: "快速切換向量預覽、像素預覽（Pixel View）、外框模式與畫板輔助線。", l: 31.6, t: 17.0, w: 4.4, h: 3.1 },
-          { name: "Geometry 布林運算（加/減/交集/分割）", key: "Alt 點擊＝複合", ai: "對應 Ai：路徑管理員 (Pathfinder)", desc: "直接點擊為破壞性合併；按住 Alt/Option 再點擊可建立非破壞性 Compound 複合形狀。", l: 61.2, t: 17.0, w: 8.6, h: 3.1 },
-          { name: "物件排列、翻轉與對齊 (Arrange & Align)", key: "C 區中右", ai: "對應 Ai：排列順序與對齊面板", desc: "調整物件前後圖層順序、水平/垂直翻轉、旋轉 90 度與精準對齊分佈。", l: 70.0, t: 17.0, w: 6.6, h: 3.1 },
-          { name: "Snapping 貼齊（磁鐵）與插入目標", key: "C 區右側", ai: "對應 Ai：智慧型參考線 (Ctrl+U) / 內部繪圖", desc: "開啟磁鐵吸附參考線，並可切換「插入物件內部 / 後方 / 頂層」繪製模式。", l: 76.8, t: 17.0, w: 5.5, h: 3.1 }
-        ]
-      },
-      D: {
-        label: "D 區：快速匯出",
-        items: [
-          { name: "Export 快速匯出按鈕（Export PNG 等）", key: "Ctrl/Cmd+Alt+Shift+S", ai: "對應 Ai：檔案 > 轉存 (Export)", desc: "一鍵快速匯出 PNG、SVG、PDF、JPG 等常用格式，點擊右側箭頭可自訂匯出預設集。", l: 85.8, t: 16.9, w: 6.3, h: 3.3 }
-        ]
-      },
-      E: {
-        label: "E 區：情境工具列",
-        items: [
-          { name: "Mask / Selection 快速遮罩與選取", key: "E 區最左", ai: "對應 Ai：剪裁遮色片 / 選取轉換", desc: "使用鋼筆繪製完封閉路徑後，可一鍵將路徑轉為遮罩（Mask）或選取範圍（Selection）。", l: 7.4, t: 20.5, w: 8.8, h: 2.9 },
-          { name: "Fill & Stroke 填色與筆畫色塊", key: "E 區中左", ai: "對應 Ai：控制列填色與筆畫", desc: "快速點擊修改目前選取物件的填色與外框筆畫顏色，支援純色與漸層。", l: 16.5, t: 20.5, w: 6.0, h: 2.9 },
-          { name: "Stroke Width 筆畫粗細與樣式 (1 pt)", key: "E 區中央", ai: "對應 Ai：控制列筆畫粗細", desc: "調整線條寬度（pt/px）、端點樣式、虛線與筆壓曲線。", l: 22.8, t: 20.5, w: 7.6, h: 2.9 },
-          { name: "Pen Mode 鋼筆繪製模式切換", key: "E 區中右", ai: "對應 Ai：鋼筆 / 曲率 / 直線模式", desc: "在 Pen（標準貝茲）、Smart（智慧平滑）、Polygon（多邊形）與 Line（直線）間切換。", l: 30.8, t: 20.5, w: 7.5, h: 2.9 },
-          { name: "路徑動作與節點貼齊設定", key: "E 區右側", ai: "對應 Ai：錨點轉換與連結路徑", desc: "提供反轉曲線、自動封閉曲線、保留選取與精準節點吸附選項。", l: 38.6, t: 20.5, w: 15.0, h: 2.9 }
-        ]
-      },
-      F: {
-        label: "F 區：左側工具面板",
-        items: [
-          { name: "Move Tool（移動工具）", key: "V", ai: "對應 Ai：選取工具（黑箭頭）", desc: "選取、移動、縮放、旋轉與傾斜物件。雙擊向量曲線物件會自動切換至 Node Tool。", l: 6.8, t: 23.8, w: 3.3, h: 4.4 },
-          { name: "Artboard Tool（工作區域工具）", key: "無預設", ai: "對應 Ai：工作區域工具 (Shift+O)", desc: "新增、調整或管理多個設計畫板（Artboards）。", l: 6.8, t: 26.8, w: 3.3, h: 4.4 },
-          { name: "Node Tool（節點工具）", key: "A", ai: "對應 Ai：直接選取工具（白箭頭）", desc: "編輯個別錨點與貝茲曲線手把；直接拖曳線段即可彎曲，免切換曲率工具。", l: 6.8, t: 29.8, w: 3.3, h: 4.4 },
-          { name: "Corner / Contour Tool（圓角與輪廓）", key: "C / O", ai: "對應 Ai：即時圓角 / 偏移路徑", desc: "非破壞性拉出單一尖角圓角（Corner）或即時偏移外框輪廓（Contour）。", l: 6.8, t: 32.8, w: 3.3, h: 4.4 },
-          { name: "Shape Builder Tool（形狀建立）", key: "S", ai: "對應 Ai：形狀建立程式 (Shift+M)", desc: "選取多個重疊形狀後，直接拖曳即可直覺合併或減去重疊區域。", l: 6.8, t: 35.8, w: 3.3, h: 4.4 },
-          { name: "Pen Tool（鋼筆工具）", key: "P", ai: "對應 Ai：鋼筆工具 (P)", desc: "繪製精準直線、封閉形狀與貝茲曲線，支援 Pen / Smart / Polygon / Line 模式。", l: 6.8, t: 38.8, w: 3.3, h: 4.4 },
-          { name: "Pencil / Vector Brush（鉛筆與筆刷）", key: "N / B", ai: "對應 Ai：鉛筆工具 / 筆刷工具", desc: "手繪自由向量路徑與具筆壓感應的向量筆刷。", l: 6.8, t: 41.8, w: 3.3, h: 4.4 },
-          { name: "Knife Tool（美工刀）", key: "K", ai: "對應 Ai：美工刀 / 剪刀工具", desc: "直接劃過向量形狀或路徑將其切開為獨立物件。", l: 6.8, t: 44.8, w: 3.3, h: 4.4 },
-          { name: "Fill Tool（漸層填色工具）", key: "G", ai: "對應 Ai：漸層工具 (G)", desc: "在物件上直接拉出線性、放射狀、橢圓或錐形漸層，亦可套用點陣材質填色。", l: 6.8, t: 47.8, w: 3.3, h: 4.4 },
-          { name: "幾何形狀群組（Shapes）", key: "M / U", ai: "對應 Ai：矩形 / 圓形 / 星形工具", desc: "內建 20+ 種可隨時調整參數的智慧幾何形狀（齒輪、星形、圓角矩形等）。", l: 6.8, t: 50.8, w: 3.3, h: 4.4 },
-          { name: "Vector Flood Fill（向量即時上色）", key: "R", ai: "對應 Ai：即時上色油漆桶 (K)", desc: "點擊線稿中的任何封閉區域，自動填色並生成獨立向量形狀。", l: 6.8, t: 53.8, w: 3.3, h: 4.4 },
-          { name: "Artistic / Frame Text（文字工具）", key: "T", ai: "對應 Ai：文字工具 (T)", desc: "區分為標題用藝術文字（拉框等比縮放）與段落用框文字（自動換行）。", l: 6.8, t: 56.8, w: 3.3, h: 4.4 },
-          { name: "Place Image / Vector Crop（置入與裁切）", key: "無預設", ai: "對應 Ai：置入圖片 / 裁切圖片", desc: "匯入外部圖片並進行非破壞性向量裁切。", l: 6.8, t: 59.8, w: 3.3, h: 6.8 },
-          { name: "Color Picker（滴管工具）", key: "I", ai: "對應 Ai：滴管工具 (I)", desc: "吸取畫布或螢幕上任意位置的顏色並套用至填色或筆畫。", l: 6.8, t: 68.8, w: 3.3, h: 4.4 },
-          { name: "View / Zoom Tool（手形與縮放）", key: "H / Z", ai: "對應 Ai：手形工具 (H) / 縮放 (Z)", desc: "平移畫布與流暢硬體加速縮放（按住快捷鍵不放可暫時切換，放開即還原）。", l: 6.8, t: 71.8, w: 3.3, h: 6.4 }
-        ]
-      },
-      G: {
-        label: "G 區：右側工作室面板",
-        items: [
-          { name: "Colour / Swatches / Stroke / Appearance", key: "G 區上層", ai: "對應 Ai：色彩、色票、筆畫與外觀面板", desc: "內建色輪、互補色/類似色配色建議、Canva Brand Kits 色票，以及多重筆畫外觀疊加。", l: 77.6, t: 23.2, w: 15.3, h: 35.8 },
-          { name: "Layers / Quick FX / Styles（圖層核心）", key: "G 區中層", ai: "對應 Ai：圖層面板 + 圖層樣式", desc: "Affinity 最核心面板！透過拖曳圖層父子縮排完成剪裁遮色片，底部可一鍵加 FX 陰影與遮罩。", l: 77.6, t: 59.4, w: 15.3, h: 12.6 },
-          { name: "Transform / Navigator / History", key: "G 區下層", ai: "對應 Ai：變形面板 + 導覽器 + 步驟紀錄", desc: "精準輸入 X/Y/W/H/旋轉數值，並透過 History 拉桿隨時回溯任意歷史操作步驟。", l: 77.6, t: 72.4, w: 15.3, h: 11.4 }
-        ]
-      },
-      H: {
-        label: "H 區：畫布工作區",
-        items: [
-          { name: "文件分頁與中央畫布 (Document View)", key: "Tab 隱藏面板", ai: "對應 Ai：文件分頁與畫板檢視區", desc: "支援多文件分頁切換與數百萬倍硬體加速縮放；按 Tab 鍵可一鍵隱藏四周面板進入全螢幕。", l: 28.0, t: 23.5, w: 32.0, h: 59.5 }
-        ]
-      },
-      I: {
-        label: "I 區：底部狀態列",
-        items: [
-          { name: "即時操作與快捷鍵提示列 (Status Bar)", key: "最底部", ai: "對應 Ai：底部狀態列", desc: "動態顯示目前工具可用的滑鼠與鍵盤組合鍵提示（例如拖曳框選、Alt 複製、Shift 鎖定角度），非常適合新手邊做邊學。", l: 14.8, t: 83.8, w: 49.0, h: 2.6 }
-        ]
-      },
-      J: {
-        label: "J 區：上方主選單列",
-        items: [
-          { name: "Vector > Image Trace（影像描圖）", key: "J 區 Vector 選單", ai: "對應 Ai：影像描圖 (Image Trace)", desc: "選取點陣圖片後，從上方 Vector 選單執行 Image Trace，自動將圖片轉換為可編輯的向量曲線。", l: 29.2, t: 14.1, w: 4.4, h: 2.5 },
-          { name: "Vector > Expand Stroke（外框筆畫）", key: "Vector > Expand Stroke", ai: "對應 Ai：物件 > 路徑 > 外框筆畫 (Outline Stroke)", desc: "操作步驟：① 先用 Move Tool (V) 或 Node Tool (A) 選取帶有筆畫的線條/形狀 → ② 點擊上方主選單「Vector」→ ③ 在下拉選單點選「Expand Stroke（展開筆畫）」。即可將筆畫轉為封閉的填色向量外框（若同時有填色與筆畫，會自動拆分為獨立外框圖層），方便後續布林運算。", l: 29.2, t: 14.1, w: 4.4, h: 2.5 },
-          { name: "Layer > Convert to Curves（建立外框）", key: "Ctrl/Cmd + Enter", ai: "對應 Ai：文字 > 建立外框 (Shift+Ctrl+O)", desc: "將文字或參數化幾何形狀轉換為可自由編輯節點的向量曲線。", l: 36.8, t: 14.1, w: 4.2, h: 2.5 },
-          { name: "View / Window（自訂工具列與面板開關）", key: "J 區 View / Window", ai: "對應 Ai：檢視 / 視窗選單", desc: "透過 View > Customize 自訂主工具列與左側工具面板；若遺失右側面板可至 Window > Panels > Reset 一鍵還原。", l: 41.2, t: 14.1, w: 8.5, h: 2.5 }
+      'en': {
+        pageTitle: 'Canva Affinity Interactive User Guide (English GUI)',
+        badge: 'ENGLISH GUI • OFFICIAL SCREENSHOTS 2026',
+        heroTitle: 'Canva Affinity Interactive User Guide',
+        heroDesc: 'Built for designers experienced with <strong>Adobe Illustrator (Ai)</strong>. Uses <strong>official Affinity screenshots</strong> with interactive <strong>Zones A–J</strong> highlighting and instant <strong>Traditional Chinese / English GUI</strong> switching.',
+        tabExplorer: '1. Official UI Zones A–J Interactive Explorer',
+        tabInsights: '2. Workflow Differences, Pros/Cons & Sources',
+        explorerTitle: 'Official UI Zones A–J Interactive Highlighting (English GUI)',
+        explorerSub: 'Select a zone from the <strong>Zones A–J bar</strong> below. The right accordion lists every control in that zone—click an item to highlight its exact position on the official screenshot (click image to zoom).',
+        tableTitle: 'Adobe Illustrator → Canva Affinity Quick Reference',
+        tableSub: 'Search by Illustrator feature or shortcut; <strong>click any row</strong> to jump and highlight its exact location on the screenshot above.',
+        searchPlaceholder: 'Search Ai feature, Affinity tool, or shortcut...',
+        cats: { all: 'All', select: 'Select & Nodes', shape: 'Paths & Shapes', mask: 'Masks & Layers', color: 'Fill & Trace' },
+        th: { ai: 'Adobe Illustrator', af: 'Canva Affinity (EN GUI)', key: 'Location / Shortcut', note: 'How to Use & Key Notes' },
+        keyLabel: 'Shortcut / Location: ',
+        countFmt: (n) => ` (${n} items)`,
+        emptyRow: 'No matching features found.',
+        rowTitle: 'Click to highlight on the screenshot above',
+        gotchaTitle: '4 Workflow Differences Every Ai User Hits First',
+        gotchaSub: 'Knowing these four mental shifts upfront saves 80% of your transition time.',
+        gotchas: [
+          { title: '1. Clipping Masks Use Layer Dragging, Not Ctrl+7', body: 'In Ai you press <span class="kbd">Ctrl+7</span>; in Affinity use the right <strong>Layers panel (Zone G)</strong>: drag an image beneath a shape until the <strong>indented blue line</strong> appears (Clipping), or right-click and choose <strong>Mask to Below</strong>.' },
+          { title: '2. Two Distinct Text Tools', body: '<strong>Artistic Text</strong> scales font size proportionally when dragged (ideal for titles/logos); <strong>Frame Text</strong> resizes the text box and reflows text automatically (ideal for paragraphs).' },
+          { title: '3. Hold Alt for Non-Destructive Geometry', body: 'Top Toolbar (Zone C) <strong>Geometry</strong> actions are destructive by default; hold <span class="kbd">Alt</span> / <span class="kbd">Option</span> while clicking to create a <strong>non-destructive Compound</strong>.' },
+          { title: '4. Paint Raster Textures Without Leaving Affinity', body: 'After drawing vectors in <strong>Vector Studio</strong>, click top-left (Zone B) to switch to <strong>Pixel Studio</strong> and paint soft shadows or watercolor textures clipped right inside your vector shapes.' }
+        ],
+        compareTitle: 'Canva Affinity vs. Adobe Illustrator: Pros, Cons & Sources',
+        compareSub: 'Objective comparison and verifiable links to official Affinity documentation and screenshots.',
+        prosTitle: '✅ Where Affinity Beats Adobe Illustrator',
+        pros: [
+          '<strong>All-in-One Studio Workflow</strong>: Vector + Pixel + Layout in a single app without round-tripping files.',
+          '<strong>Blazing Performance</strong>: Fast startup and smooth GPU-accelerated zoom/pan even on mid-range laptops.',
+          '<strong>Free Core License</strong>: Core desktop features are free for personal use (paid Canva plan only for cloud AI).',
+          '<strong>Intuitive Non-Destructive Tools</strong>: 20+ parametric smart shapes, Alt-click Compounds, and dedicated Transparency Tool.',
+          '<strong>Canva Brand Kits Integration</strong>: Direct access to team brand palettes, fonts, and logos.'
+        ],
+        consTitle: '⚠️ Where Adobe Illustrator Still Leads',
+        cons: [
+          '<strong>No Native `.ai` Save</strong>: Opens PDF-compatible `.ai` files and exports PDF/SVG, but cannot save native `.ai` if a print vendor strictly requires it.',
+          '<strong>Advanced Prepress & Separations</strong>: Ai has more mature Separations Preview and spot-ink overprint workflows for high-end packaging.',
+          '<strong>Third-Party Plugin Ecosystem</strong>: Ai has decades of plugins (e.g., Astute Graphics) and scripting automation.',
+          '<strong>Specialized Vector Depth</strong>: Complex Image Trace tuning, Gradient Mesh, and 3D & Materials remain deeper in Ai.'
+        ],
+        sourcesTitle: '🔗 Official Screenshots & Documentation Sources',
+        sources: [
+          ['Affinity Help — User Interface Overview', 'https://www.affinity.studio/help/workspace-interface/'],
+          ['Affinity Help — Tools Panel', 'https://www.affinity.studio/help/panels-tools-panel/'],
+          ['Affinity Help — About Studios', 'https://www.affinity.studio/help/workspace-about-studios/'],
+          ['Affinity Help — Vector Studio', 'https://www.affinity.studio/help/workspace-vector-studio/']
+        ],
+        zoneOverview: {
+          A: ' (Top-Left): Affinity Home / Account Button',
+          B: ' (Top-Left): Studio Switcher (Vector / Pixel / Layout / Canva AI)',
+          C: ' (Top): Top Toolbar (Geometry, Align, Snapping)',
+          D: ' (Top-Right): Quick Export Button (Export PNG, etc.)',
+          E: ' (Upper): Context Toolbar (Dynamic controls, like Ai Control Bar)',
+          F: ' (Left): Tools Panel (15 Core Vector Tools)',
+          G: ' (Right): Studio Panels (Colour / Swatches / Layers / Transform)',
+          H: ' (Center): Document Canvas & Tabs',
+          I: ' (Bottom): Status Bar & Live Shortcut Hints',
+          J: ' (Topmost): Main Menu Bar (File / Vector / Layer / Window)'
+        },
+        zones: {
+          A: {
+            label: 'Zone A: Home / Account',
+            items: [
+              { name: 'Affinity Home / Account Button', key: 'Top-Left', ai: 'Ai Equivalent: Home Icon', desc: 'Return to Home screen to browse recent documents, templates, Canva cloud projects, or account settings.', l: 7.2, t: 16.9, w: 2.5, h: 3.3 }
+            ]
+          },
+          B: {
+            label: 'Zone B: Studio Switcher',
+            items: [
+              { name: 'Vector Studio', key: 'Zone B #1', ai: 'Equivalent App: Adobe Illustrator', desc: 'Switch to vector drawing with Pen, Node, Shape Builder, parametric shapes, and vector brushes.', l: 9.7, t: 17.0, w: 4.8, h: 3.1 },
+              { name: 'Pixel Studio', key: 'Zone B #2', ai: 'Equivalent App: Adobe Photoshop', desc: 'Switch directly to raster painting and retouching—paint textures clipped inside vector shapes without exporting.', l: 14.6, t: 17.0, w: 4.2, h: 3.1 },
+              { name: 'Layout Studio', key: 'Zone B #3', ai: 'Equivalent App: Adobe InDesign', desc: 'Switch to multi-page publishing for spreads, master pages, and long-form text flow.', l: 18.8, t: 17.0, w: 4.6, h: 3.1 },
+              { name: 'Canva AI Studio', key: 'Zone B #4', ai: 'Equivalent: Adobe Firefly Generative AI', desc: 'Access Canva AI generative fill, smart selection, background removal, and text-to-image tools.', l: 23.4, t: 17.0, w: 5.5, h: 3.1 }
+            ]
+          },
+          C: {
+            label: 'Zone C: Top Toolbar',
+            items: [
+              { name: 'View Mode & Display Toggles', key: 'Zone C Left', ai: 'Ai Equivalent: View Mode / Preview', desc: 'Toggle between Vector View, Pixel View, Wireframe mode, and artboard guides.', l: 31.6, t: 17.0, w: 4.4, h: 3.1 },
+              { name: 'Geometry (Add / Subtract / Intersect / Divide)', key: 'Alt-Click = Compound', ai: 'Ai Equivalent: Pathfinder', desc: 'Click for destructive boolean ops; hold Alt/Option while clicking to create a non-destructive Compound.', l: 61.2, t: 17.0, w: 8.6, h: 3.1 },
+              { name: 'Arrange, Flip & Align', key: 'Zone C Mid-Right', ai: 'Ai Equivalent: Arrange & Align Panel', desc: 'Control z-order, flip horizontal/vertical, rotate 90°, and align/distribute objects precisely.', l: 70.0, t: 17.0, w: 6.6, h: 3.1 },
+              { name: 'Snapping (Magnet) & Insertion Targets', key: 'Zone C Right', ai: 'Ai Equivalent: Smart Guides (Ctrl+U) / Draw Inside', desc: 'Enable magnetic snapping and switch between Insert Behind, Top, or Inside current object.', l: 76.8, t: 17.0, w: 5.5, h: 3.1 }
+            ]
+          },
+          D: {
+            label: 'Zone D: Quick Export',
+            items: [
+              { name: 'Quick Export Button (Export PNG, etc.)', key: 'Ctrl/Cmd+Alt+Shift+S', ai: 'Ai Equivalent: File > Export', desc: 'One-click export to PNG, SVG, PDF, or JPG; click the dropdown arrow to customize presets.', l: 85.8, t: 16.9, w: 6.3, h: 3.3 }
+            ]
+          },
+          E: {
+            label: 'Zone E: Context Toolbar',
+            items: [
+              { name: 'Mask / Selection Quick Convert', key: 'Zone E Left', ai: 'Ai Equivalent: Clipping Mask / Make Selection', desc: 'Turn a closed Pen path into a Mask or Selection with one click.', l: 7.4, t: 20.5, w: 8.8, h: 2.9 },
+              { name: 'Fill & Stroke Swatches', key: 'Zone E Mid-Left', ai: 'Ai Equivalent: Control Bar Fill & Stroke', desc: 'Quickly edit Fill and Stroke colors, including solid colors and gradients.', l: 16.5, t: 20.5, w: 6.0, h: 2.9 },
+              { name: 'Stroke Width & Style (1 pt)', key: 'Zone E Center', ai: 'Ai Equivalent: Control Bar Stroke Weight', desc: 'Adjust stroke width (pt/px), caps, joins, dashed lines, and pressure profiles.', l: 22.8, t: 20.5, w: 7.6, h: 2.9 },
+              { name: 'Pen Mode Selector', key: 'Zone E Mid-Right', ai: 'Ai Equivalent: Pen / Curvature / Line', desc: 'Switch between Pen (standard Bézier), Smart, Polygon, and Line modes.', l: 30.8, t: 20.5, w: 7.5, h: 2.9 },
+              { name: 'Curve Actions & Node Snapping', key: 'Zone E Right', ai: 'Ai Equivalent: Convert Anchor / Join Paths', desc: 'Reverse curves, auto-close paths, keep selection, and enable precise node snapping.', l: 38.6, t: 20.5, w: 15.0, h: 2.9 }
+            ]
+          },
+          F: {
+            label: 'Zone F: Left Tools Panel',
+            items: [
+              { name: 'Move Tool', key: 'V', ai: 'Ai Equivalent: Selection Tool (Black Arrow)', desc: 'Select, move, scale, rotate, and shear objects. Double-click a curve to jump straight to Node Tool.', l: 6.8, t: 23.8, w: 3.3, h: 4.4 },
+              { name: 'Artboard Tool', key: 'No Default', ai: 'Ai Equivalent: Artboard Tool (Shift+O)', desc: 'Create, resize, and manage multiple Artboards in one document.', l: 6.8, t: 26.8, w: 3.3, h: 4.4 },
+              { name: 'Node Tool', key: 'A', ai: 'Ai Equivalent: Direct Selection Tool (White Arrow)', desc: 'Edit individual nodes and Bézier handles; drag any segment directly to bend it without switching tools.', l: 6.8, t: 29.8, w: 3.3, h: 4.4 },
+              { name: 'Corner / Contour Tool', key: 'C / O', ai: 'Ai Equivalent: Live Corners / Offset Path', desc: 'Non-destructively round individual corners (Corner) or offset outlines in real time (Contour).', l: 6.8, t: 32.8, w: 3.3, h: 4.4 },
+              { name: 'Shape Builder Tool', key: 'S', ai: 'Ai Equivalent: Shape Builder (Shift+M)', desc: 'Select overlapping shapes, press S, and drag to merge (+) or subtract (-) regions.', l: 6.8, t: 35.8, w: 3.3, h: 4.4 },
+              { name: 'Pen Tool', key: 'P', ai: 'Ai Equivalent: Pen Tool (P)', desc: 'Draw precise straight lines, closed shapes, and Bézier curves in Pen, Smart, Polygon, or Line mode.', l: 6.8, t: 38.8, w: 3.3, h: 4.4 },
+              { name: 'Pencil / Vector Brush Tool', key: 'N / B', ai: 'Ai Equivalent: Pencil / Brush Tool', desc: 'Freehand vector paths and pressure-sensitive vector brushes.', l: 6.8, t: 41.8, w: 3.3, h: 4.4 },
+              { name: 'Knife Tool', key: 'K', ai: 'Ai Equivalent: Knife / Scissors Tool', desc: 'Slice directly through vector shapes or paths to split them into independent objects.', l: 6.8, t: 44.8, w: 3.3, h: 4.4 },
+              { name: 'Fill Tool (Gradient)', key: 'G', ai: 'Ai Equivalent: Gradient Tool (G)', desc: 'Drag linear, radial, elliptical, conical gradients, or bitmap fills directly on canvas.', l: 6.8, t: 47.8, w: 3.3, h: 4.4 },
+              { name: 'Smart Shapes Group', key: 'M / U', ai: 'Ai Equivalent: Rectangle / Ellipse / Star', desc: '20+ parametric smart shapes (Cog, Star, Rounded Rect, Callout, etc.) adjustable anytime.', l: 6.8, t: 50.8, w: 3.3, h: 4.4 },
+              { name: 'Vector Flood Fill Tool', key: 'R', ai: 'Ai Equivalent: Live Paint Bucket (K)', desc: 'Click any enclosed line-art region to fill it as an independent vector shape.', l: 6.8, t: 53.8, w: 3.3, h: 4.4 },
+              { name: 'Artistic / Frame Text Tool', key: 'T', ai: 'Ai Equivalent: Type Tool (T)', desc: 'Artistic Text scales proportionally for titles; Frame Text wraps automatically for paragraphs.', l: 6.8, t: 56.8, w: 3.3, h: 4.4 },
+              { name: 'Place Image / Vector Crop', key: 'No Default', ai: 'Ai Equivalent: Place / Crop Image', desc: 'Import external images and apply non-destructive vector cropping.', l: 6.8, t: 59.8, w: 3.3, h: 6.8 },
+              { name: 'Color Picker Tool', key: 'I', ai: 'Ai Equivalent: Eyedropper Tool (I)', desc: 'Sample any color on the canvas or screen and apply it to Fill or Stroke.', l: 6.8, t: 68.8, w: 3.3, h: 4.4 },
+              { name: 'View / Zoom Tool', key: 'H / Z', ai: 'Ai Equivalent: Hand (H) / Zoom (Z)', desc: 'Pan and GPU-accelerated zoom (hold shortcut key temporarily, release to return to previous tool).', l: 6.8, t: 71.8, w: 3.3, h: 6.4 }
+            ]
+          },
+          G: {
+            label: 'Zone G: Right Studio Panels',
+            items: [
+              { name: 'Colour / Swatches / Stroke / Appearance', key: 'Zone G Top', ai: 'Ai Equivalent: Color, Swatches, Stroke & Appearance', desc: 'Color wheel, harmony chords, Canva Brand Kits swatches, and stacked multi-stroke Appearance.', l: 77.6, t: 23.2, w: 15.3, h: 35.8 },
+              { name: 'Layers / Quick FX / Styles', key: 'Zone G Middle', ai: 'Ai Equivalent: Layers + Layer Styles', desc: 'Core control center! Drag layers into parent shapes for Clipping/Masking, and add FX shadows from the bottom bar.', l: 77.6, t: 59.4, w: 15.3, h: 12.6 },
+              { name: 'Transform / Navigator / History', key: 'Zone G Bottom', ai: 'Ai Equivalent: Transform + Navigator + History', desc: 'Exact X/Y/W/H/Rotation inputs and a scrubbable History slider to step back anytime.', l: 77.6, t: 72.4, w: 15.3, h: 11.4 }
+            ]
+          },
+          H: {
+            label: 'Zone H: Document Canvas',
+            items: [
+              { name: 'Document Tabs & Canvas View', key: 'Tab to Hide UI', ai: 'Ai Equivalent: Document Tabs & Artboard View', desc: 'Multi-document tabs with million-percent GPU zoom; press Tab to hide all panels for distraction-free view.', l: 28.0, t: 23.5, w: 32.0, h: 59.5 }
+            ]
+          },
+          I: {
+            label: 'Zone I: Bottom Status Bar',
+            items: [
+              { name: 'Live Shortcut & Modifier Hints', key: 'Bottom Bar', ai: 'Ai Equivalent: Status Bar', desc: 'Dynamically shows mouse + modifier key tips (Alt duplicate, Shift constrain, etc.) for the active tool.', l: 14.8, t: 83.8, w: 49.0, h: 2.6 }
+            ]
+          },
+          J: {
+            label: 'Zone J: Main Menu Bar',
+            items: [
+              { name: 'Vector > Image Trace', key: 'Zone J Vector Menu', ai: 'Ai Equivalent: Image Trace', desc: 'Select a raster image and run Vector > Image Trace to convert it into editable vector curves.', l: 29.2, t: 14.1, w: 4.4, h: 2.5 },
+              { name: 'Vector > Expand Stroke', key: 'Vector > Expand Stroke', ai: 'Ai Equivalent: Object > Path > Outline Stroke', desc: 'Select a stroked path, open the top "Vector" menu, and click "Expand Stroke" to turn strokes into closed filled vector shapes.', l: 29.2, t: 14.1, w: 4.4, h: 2.5 },
+              { name: 'Layer > Convert to Curves', key: 'Ctrl/Cmd + Enter', ai: 'Ai Equivalent: Type > Create Outlines (Shift+Ctrl+O)', desc: 'Convert live text or parametric smart shapes into editable vector paths.', l: 36.8, t: 14.1, w: 4.2, h: 2.5 },
+              { name: 'View / Window (Customize & Reset)', key: 'Zone J View / Window', ai: 'Ai Equivalent: View / Window Menu', desc: 'Use View > Customize for toolbars, or Window > Panels > Reset to restore missing Studio panels.', l: 41.2, t: 14.1, w: 8.5, h: 2.5 }
+            ]
+          }
+        },
+        rows: [
+          { cat: 'select', z: 'F', idx: 0,  ai: 'Selection Tool (Black Arrow)', af: 'Move Tool', key: 'V / Zone F1', note: 'Select, move, rotate, and scale objects—same shortcut as Ai.' },
+          { cat: 'select', z: 'F', idx: 2,  ai: 'Direct Selection (White Arrow)', af: 'Node Tool', key: 'A / Zone F3', note: 'Edit nodes & handles; drag curve segments directly without a separate Curvature tool.' },
+          { cat: 'shape',  z: 'C', idx: 1,  ai: 'Pathfinder', af: 'Geometry / Compound', key: 'Zone C2', note: 'Click for destructive ops; Alt/Option-click for non-destructive Compound shapes.' },
+          { cat: 'shape',  z: 'F', idx: 4,  ai: 'Shape Builder (Shift+M)', af: 'Shape Builder Tool', key: 'S / Zone F5', note: 'Select overlapping shapes, press S, choose + or - and drag.' },
+          { cat: 'shape',  z: 'J', idx: 1,  ai: 'Outline Stroke', af: 'Expand Stroke', key: 'Vector > Expand Stroke', note: 'Select a stroked line, open Vector menu > Expand Stroke to convert into filled shapes.' },
+          { cat: 'shape',  z: 'J', idx: 2,  ai: 'Create Outlines (Shift+Ctrl+O)', af: 'Convert to Curves', key: 'J3 / Ctrl+Enter', note: 'Convert text or smart shapes into editable vector curves.' },
+          { cat: 'mask',   z: 'G', idx: 1,  ai: 'Clipping Mask (Ctrl+7)', af: 'Layer Nesting / Mask', key: 'Zone G2 Layers', note: 'Drag image inside shape layer (indented blue bar), or right-click Mask to Below.' },
+          { cat: 'color',  z: 'F', idx: 10, ai: 'Live Paint Bucket (K)', af: 'Vector Flood Fill', key: 'R / Zone F11', note: 'Click any enclosed line-art region to fill and generate a vector shape.' },
+          { cat: 'color',  z: 'J', idx: 0,  ai: 'Image Trace', af: 'Image Trace', key: 'J1 Vector Menu', note: 'Vector > Image Trace converts raster images into editable vectors.' }
         ]
       }
     };
 
-    let currentZone = "B";
     const listEl = document.getElementById('toolList');
+    const zoneHeaderGrid = document.getElementById('zoneHeaderGrid');
 
     function highlightItem(item) {
       const ring = document.getElementById('hlRing');
@@ -609,14 +849,29 @@
       document.getElementById('hlLabel').textContent = `${item.name.split('（')[0]} (${item.key})`;
     }
 
-    function renderZone(zKey) {
+    function renderZoneOverview() {
+      const t = i18n[currentLang];
+      zoneHeaderGrid.innerHTML = Object.keys(t.zoneOverview).map(k => `
+        <div class="ov-item${k === currentZone ? ' active' : ''}" data-jump="${k}" title="${k}${t.zoneOverview[k]}">
+          <strong>${k}</strong><span class="ov-detail">${t.zoneOverview[k]}</span>
+        </div>
+      `).join('');
+      zoneHeaderGrid.querySelectorAll('.ov-item').forEach(ov => {
+        ov.addEventListener('click', () => renderZone(ov.dataset.jump, 0));
+      });
+    }
+
+    function renderZone(zKey, openIdx = 0) {
+      const t = i18n[currentLang];
       currentZone = zKey;
+      const items = t.zones[zKey].items;
+      currentItemIdx = Math.min(openIdx, items.length - 1);
       document.querySelectorAll('#zoneHeaderGrid .ov-item').forEach(p => p.classList.toggle('active', p.dataset.jump === zKey));
-      document.getElementById('activeZoneTitle').textContent = zones[zKey].label + `（共 ${zones[zKey].items.length} 項）`;
+      document.getElementById('activeZoneTitle').textContent = t.zones[zKey].label + t.countFmt(items.length);
       listEl.innerHTML = '';
-      zones[zKey].items.forEach((item, idx) => {
+      items.forEach((item, idx) => {
         const wrap = document.createElement('div');
-        wrap.className = 'acc-item' + (idx === 0 ? ' open' : '');
+        wrap.className = 'acc-item' + (idx === currentItemIdx ? ' open' : '');
         wrap.innerHTML = `
           <button class="acc-header" type="button">
             <span>${zKey}${idx + 1}. ${item.name}</span>
@@ -624,7 +879,7 @@
           </button>
           <div class="acc-body">
             <div class="ai-tag">${item.ai}</div>
-            <div style="margin-bottom:6px;">預設快捷鍵 / 位置：<span class="kbd">${item.key}</span></div>
+            <div style="margin-bottom:6px;">${t.keyLabel}<span class="kbd">${item.key}</span></div>
             <p style="line-height:1.6;">${item.desc}</p>
           </div>
         `;
@@ -632,50 +887,94 @@
           const isOpen = wrap.classList.contains('open');
           document.querySelectorAll('.acc-item').forEach(el => el.classList.remove('open'));
           if (!isOpen) wrap.classList.add('open');
+          currentItemIdx = idx;
           highlightItem(item);
         });
         listEl.appendChild(wrap);
-        if (idx === 0) highlightItem(item);
+        if (idx === currentItemIdx) highlightItem(item);
       });
     }
 
-    document.querySelectorAll('#zoneHeaderGrid .ov-item').forEach(ov => {
-      ov.addEventListener('click', () => renderZone(ov.dataset.jump));
-    });
-
-    renderZone('B');
-
-    // Translator Table (點擊任一列可直接跳轉上方實景圈選)
-    const rows = [
-      { cat: "select", z: "F", idx: 0,  ai: "選取工具 (Selection / 黑箭頭)", af: "Move Tool", key: "V / 左側 F1", note: "選取、移動、旋轉與縮放物件，快捷鍵與 Ai 相同。" },
-      { cat: "select", z: "F", idx: 2,  ai: "直接選取工具 (Direct Selection)", af: "Node Tool", key: "A / 左側 F3", note: "編輯錨點與手把；直接拖曳線段即可彎曲，免切換曲率工具。" },
-      { cat: "shape",  z: "C", idx: 1,  ai: "路徑管理員 (Pathfinder)", af: "Geometry / Compound", key: "上方 C2", note: "直接點擊為破壞性布林運算；按住 Alt/Option 點擊可建立非破壞性複合形狀。" },
-      { cat: "shape",  z: "F", idx: 4,  ai: "形狀建立程式 (Shift+M)", af: "Shape Builder Tool", key: "S / 左側 F5", note: "選取重疊形狀後按 S，選擇 + 或 - 拖曳合併或減去區域。" },
-      { cat: "shape",  z: "J", idx: 1,  ai: "外框筆畫 (Outline Stroke)", af: "Expand Stroke", key: "Vector > Expand Stroke", note: "選取線條後，點上方「Vector」選單 → 點選「Expand Stroke（展開筆畫）」，即可轉為封閉填色外框。" },
-      { cat: "shape",  z: "J", idx: 2,  ai: "建立外框 (Shift+Ctrl+O)", af: "Convert to Curves", key: "J3 / Ctrl+Enter", note: "將文字或參數形狀轉為可自由編輯節點的向量曲線。" },
-      { cat: "mask",   z: "G", idx: 1,  ai: "剪裁遮色片 (Ctrl+7)", af: "圖層巢狀拖曳 / Mask", key: "右側 G2 Layers", note: "將圖片拖曳至形狀圖層內層縮排處，或右鍵選 Mask to Below。" },
-      { cat: "color",  z: "F", idx: 10, ai: "即時上色油漆桶 (K)", af: "Vector Flood Fill", key: "R / 左側 F11", note: "點擊任何線稿封閉區域，自動填色並產生獨立向量形狀。" },
-      { cat: "color",  z: "J", idx: 0,  ai: "影像描圖 (Image Trace)", af: "Image Trace", key: "J1 Vector 選單", note: "Vector > Image Trace，將點陣圖片自動轉換為向量曲線。" }
-    ];
-    let activeCat = "all";
+    let activeCat = 'all';
     function jumpToZoneItem(zKey, itemIdx) {
-      renderZone(zKey);
+      renderZone(zKey, itemIdx);
       const items = document.querySelectorAll('#toolList .acc-item');
       if (items[itemIdx]) {
-        items[itemIdx].querySelector('.acc-header').click();
         items[itemIdx].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
       window.scrollTo({ top: 180, behavior: 'smooth' });
     }
+
     function renderTable() {
+      const t = i18n[currentLang];
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
-      const filtered = rows.filter(r => (activeCat === "all" || r.cat === activeCat) && (!q || (r.ai + r.af + r.key + r.note).toLowerCase().includes(q)));
+      const filtered = t.rows.filter(r => (activeCat === 'all' || r.cat === activeCat) && (!q || (r.ai + r.af + r.key + r.note).toLowerCase().includes(q)));
       document.getElementById('translatorBody').innerHTML = filtered.map(r => `
-        <tr style="cursor:pointer;" onclick="jumpToZoneItem('${r.z}', ${r.idx})" title="點擊於上方實景截圖圈選定位">
+        <tr style="cursor:pointer;" onclick="jumpToZoneItem('${r.z}', ${r.idx})" title="${t.rowTitle}">
           <td class="ai-col">${r.ai}</td><td class="af-col">${r.af}</td><td><span class="kbd">${r.key}</span></td><td>${r.note}</td>
         </tr>
-      `).join('') || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">找不到符合的功能。</td></tr>`;
+      `).join('') || `<tr><td colspan="4" style="text-align:center;color:var(--muted);">${t.emptyRow}</td></tr>`;
     }
+
+    function renderInsights() {
+      const t = i18n[currentLang];
+      document.getElementById('gotchaTitle').textContent = t.gotchaTitle;
+      document.getElementById('gotchaSub').textContent = t.gotchaSub;
+      document.getElementById('gotchaCards').innerHTML = t.gotchas.map(g => `
+        <div class="card"><h3>${g.title}</h3><p>${g.body}</p></div>
+      `).join('');
+      document.getElementById('compareTitle').textContent = t.compareTitle;
+      document.getElementById('compareSub').textContent = t.compareSub;
+      document.getElementById('compareCards').innerHTML = `
+        <div class="card good"><h3>${t.prosTitle}</h3><ul>${t.pros.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div class="card warn"><h3>${t.consTitle}</h3><ul>${t.cons.map(x => `<li>${x}</li>`).join('')}</ul></div>
+      `;
+      document.getElementById('sourcesCard').innerHTML = `
+        <h3>${t.sourcesTitle}</h3>
+        <ul>${t.sources.map(([label, url]) => `<li><strong>${label}</strong>：<a href="${url}" target="_blank">${url}</a></li>`).join('')}</ul>
+      `;
+    }
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      localStorage.setItem('affinity_guide_lang', lang);
+      document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
+      const t = i18n[lang];
+      document.title = t.pageTitle;
+      document.getElementById('heroBadge').textContent = t.badge;
+      document.getElementById('heroTitle').textContent = t.heroTitle;
+      document.getElementById('heroDesc').innerHTML = t.heroDesc;
+      document.getElementById('tabExplorerBtn').textContent = t.tabExplorer;
+      document.getElementById('tabInsightsBtn').textContent = t.tabInsights;
+      document.getElementById('explorerTitle').textContent = t.explorerTitle;
+      document.getElementById('explorerSub').innerHTML = t.explorerSub;
+      document.getElementById('tableTitle').textContent = t.tableTitle;
+      document.getElementById('tableSub').innerHTML = t.tableSub;
+      document.getElementById('searchInput').placeholder = t.searchPlaceholder;
+      document.getElementById('catAll').textContent = t.cats.all;
+      document.getElementById('catSelect').textContent = t.cats.select;
+      document.getElementById('catShape').textContent = t.cats.shape;
+      document.getElementById('catMask').textContent = t.cats.mask;
+      document.getElementById('catColor').textContent = t.cats.color;
+      document.getElementById('thAi').textContent = t.th.ai;
+      document.getElementById('thAf').textContent = t.th.af;
+      document.getElementById('thKey').textContent = t.th.key;
+      document.getElementById('thNote').textContent = t.th.note;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      renderZoneOverview();
+      renderZone(currentZone, currentItemIdx);
+      renderTable();
+      renderInsights();
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
     document.getElementById('searchInput').addEventListener('input', renderTable);
     document.querySelectorAll('.cat-btn').forEach(b => {
       b.addEventListener('click', () => {
@@ -685,7 +984,8 @@
         renderTable();
       });
     });
-    renderTable();
+
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <title>Canva Affinity 使用者教學簡報（官方實景截圖版）</title>
+  <style>
+    @page { size: 13.333in 7.5in; margin: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+      background: #12141a; color: #eef2ff;
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    a { color: #38bdf8; text-decoration: underline; }
+    .slide {
+      width: 13.333in; height: 7.5in; padding: 38px 48px;
+      page-break-after: always; break-after: page; overflow: hidden;
+      background: #12141a; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .slide:last-child { page-break-after: auto; break-after: auto; }
+    .cover {
+      background: radial-gradient(circle at 85% 20%, rgba(0,196,204,0.28), transparent 45%),
+                  radial-gradient(circle at 15% 85%, rgba(125,42,232,0.32), transparent 50%), #12141a;
+      justify-content: center; gap: 18px;
+    }
+    .badge {
+      display: inline-block; width: fit-content; padding: 6px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; letter-spacing: 1px;
+      background: rgba(0,196,204,0.18); color: #00c4cc; border: 1px solid rgba(0,196,204,0.45);
+    }
+    .cover h1 { font-size: 48px; font-weight: 800; line-height: 1.2; }
+    .cover .subtitle { font-size: 20px; color: #9aa6c4; max-width: 920px; line-height: 1.5; }
+    .slide-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      border-bottom: 1px solid #31394d; padding-bottom: 10px; margin-bottom: 16px;
+    }
+    .slide-header h2 { font-size: 26px; font-weight: 800; color: #ffffff; }
+    .slide-header .tag { font-size: 12px; color: #00c4cc; font-weight: 700; letter-spacing: 0.5px; }
+    .slide-body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .slide-footer {
+      display: flex; justify-content: space-between; font-size: 11px; color: #64748b;
+      border-top: 1px solid #242a38; padding-top: 8px; margin-top: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-tool-slide { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; align-items: center; }
+    .shot-wrap {
+      position: relative; background: #fff; border: 2px solid #3c465c; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    .shot-wrap img { width: 100%; height: auto; display: block; }
+    .hl-ring {
+      position: absolute; border: 4px solid #ff2e63; border-radius: 999px;
+      box-shadow: 0 0 0 4px rgba(255,46,99,0.28), 0 0 16px rgba(255,46,99,0.9);
+    }
+    .hl-label {
+      position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+      background: #ff2e63; color: #fff; font-size: 12px; font-weight: 800;
+      padding: 4px 10px; border-radius: 6px; white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.45);
+    }
+    .src-note { font-size: 11px; color: #9aa6c4; margin-top: 8px; }
+    .card { background: #1b1f29; border: 1px solid #31394d; border-radius: 12px; padding: 18px; }
+    .card h3 { font-size: 17px; margin-bottom: 8px; color: #00c4cc; }
+    .card p, .card li { font-size: 14px; color: #cbd5e1; line-height: 1.6; }
+    .card ul { padding-left: 18px; }
+    .card li { margin-bottom: 5px; }
+    .card.good { border-top: 4px solid #22c55e; } .card.good h3 { color: #4ade80; }
+    .card.warn { border-top: 4px solid #f59e0b; } .card.warn h3 { color: #fbbf24; }
+    .ai-badge {
+      display: inline-block; background: #242a38; border: 1px solid #475569;
+      color: #ff9a00; font-size: 13px; font-weight: 700; padding: 5px 12px; border-radius: 6px;
+    }
+    .kbd {
+      display: inline-block; background: #0f172a; border: 1px solid #475569; border-radius: 4px;
+      padding: 1px 6px; font-family: Consolas, monospace; font-size: 12px; color: #38bdf8;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #1b1f29; border-radius: 10px; overflow: hidden; }
+    th, td { padding: 9px 11px; text-align: left; border-bottom: 1px solid #31394d; }
+    th { background: #242a38; color: #e2e8f0; font-weight: 700; }
+    .ai { color: #ff9a00; font-weight: 700; } .af { color: #00c4cc; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide cover">
+    <div class="badge">OFFICIAL SCREENSHOTS EDITION • 2026</div>
+    <h1>Canva Affinity<br/>使用者教學指南</h1>
+    <p class="subtitle">專為具備 <strong>Adobe Illustrator (Ai)</strong> 基礎經驗的設計師打造：採用 <strong>Affinity 官方實景截圖</strong>，逐頁圈選左側工具面板位置、對應 Ai 功能與優劣勢深度解析。</p>
+    <div style="margin-top:16px;font-size:14px;color:#cbd5e1;">
+      🔗 官方資料來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Official Help Center (affinity.studio)</a>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: STUDIOS -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>什麼是 Canva Affinity？四大 Studio 整合架構</h2>
+      <span class="tag">01 / OVERVIEW</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap" style="padding:16px;text-align:center;">
+            <img src="assets/official_studio_switcher.png" alt="Affinity 官方 Studio 切換架構圖" style="max-height:420px;width:auto;margin:0 auto;" />
+          </div>
+          <div class="src-note">📸 官方圖示來源：<a href="https://www.affinity.studio/help/workspace-about-studios/">Affinity Help — About Studios</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="card"><h3 style="color:#60a5fa;">Vector Studio（對應 Illustrator）</h3><p>貝茲曲線、Logo 設計、向量插畫、幾何造型與非破壞性布林運算。</p></div>
+          <div class="card"><h3 style="color:#c084fc;">Pixel Studio（對應 Photoshop）</h3><p>直接在向量形狀內層刷上點陣筆刷質感、光影陰影與照片修圖。</p></div>
+          <div class="card"><h3 style="color:#fbbf24;">Layout Studio（對應 InDesign）</h3><p>多頁手冊、跨頁排版、主版頁面與長文件文字流。</p></div>
+          <div class="card"><h3 style="color:#2dd4bf;">Canva AI Studio（雲端 AI 整合）</h3><p>智慧選取、生成填色、文字轉圖，並串聯 Canva Brand Kits。</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>2 / 21</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: FULL INTERFACE OVERVIEW -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>Affinity 官方完整介面實景總覽（A–J 區域對照）</h2>
+      <span class="tag">02 / INTERFACE OVERVIEW</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方主介面實景截圖" />
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface Overview</a></div>
+        </div>
+        <div class="card">
+          <h3>官方介面分區對照</h3>
+          <ul>
+            <li><strong>B（左上）</strong>：Studio 切換列（Vector / Pixel / Layout / Canva AI）</li>
+            <li><strong>C（上方）</strong>：主工具列（Geometry 布林運算、對齊、貼齊）</li>
+            <li><strong>D（右上）</strong>：快速匯出按鈕（Export PNG 等）</li>
+            <li><strong>E（次上方）</strong>：情境工具列（隨選取工具動態改變，同 Ai 控制列）</li>
+            <li><strong>F（左側）</strong>：左側工具面板（後續 15 頁逐一圈選解說）</li>
+            <li><strong>G（右側）</strong>：工作室面板（Colour / Swatches / Layers / Transform）</li>
+            <li><strong>H / I（中央與底部）</strong>：畫布工作區域與快捷鍵提示狀態列</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>3 / 21</span>
+    </div>
+  </section>
+
+  
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（1/15）：Move Tool（移動工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 01</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Move Tool（移動工具）" />
+            <div class="hl-ring" style="left:6.8%; top:23.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Move Tool (V)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Move Tool（移動工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">V</span></div>
+            <div class="ai-badge">對應 Ai：選取工具（黑箭頭 Selection Tool）</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">選取、移動、縮放、旋轉與傾斜物件。雙擊向量曲線物件會自動切換至 Node Tool，提升編輯效率。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>4 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（2/15）：Artboard Tool（工作區域工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 02</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Artboard Tool（工作區域工具）" />
+            <div class="hl-ring" style="left:6.8%; top:26.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Artboard Tool (無預設)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Artboard Tool（工作區域工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">無預設</span></div>
+            <div class="ai-badge">對應 Ai：工作區域工具 (Shift + O)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">新增、調整或管理多個設計畫板（Artboards），適合多尺寸社群貼文或 UI 畫面同步設計。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>5 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（3/15）：Node Tool（節點工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 03</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Node Tool（節點工具）" />
+            <div class="hl-ring" style="left:6.8%; top:29.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Node Tool (A)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Node Tool（節點工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">A</span></div>
+            <div class="ai-badge">對應 Ai：直接選取工具（白箭頭 Direct Selection）</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">精準編輯個別錨點與貝茲曲線手把；直接拖曳線段即可彎曲，無需額外切換曲率工具。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>6 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（4/15）：Corner / Contour Tool（圓角與輪廓）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 04</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Corner / Contour Tool（圓角與輪廓）" />
+            <div class="hl-ring" style="left:6.8%; top:32.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Corner / Contour Tool (C / O)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Corner / Contour Tool（圓角與輪廓）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">C / O</span></div>
+            <div class="ai-badge">對應 Ai：即時圓角 / 偏移路徑 (Offset Path)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">Corner Tool 可針對單一尖角非破壞性拉出圓角；Contour Tool 可即時向外或向內偏移物件輪廓。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>7 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（5/15）：Shape Builder Tool（形狀建立工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 05</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Shape Builder Tool（形狀建立工具）" />
+            <div class="hl-ring" style="left:6.8%; top:35.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Shape Builder Tool (S)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Shape Builder Tool（形狀建立工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">S</span></div>
+            <div class="ai-badge">對應 Ai：形狀建立程式 (Shift + M)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">選取多個重疊形狀後按 S，於上方情境工具列切換 +（合併）或 -（減去），直接拖曳即可快速造型。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>8 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（6/15）：Pen Tool（鋼筆工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 06</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Pen Tool（鋼筆工具）" />
+            <div class="hl-ring" style="left:6.8%; top:38.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Pen Tool (P)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Pen Tool（鋼筆工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">P</span></div>
+            <div class="ai-badge">對應 Ai：鋼筆工具 (P)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">繪製精準直線、封閉形狀與貝茲曲線，支援 Pen / Smart / Polygon / Line 四種繪製模式。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>9 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（7/15）：Pencil / Vector Brush（鉛筆與向量筆刷）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 07</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Pencil / Vector Brush（鉛筆與向量筆刷）" />
+            <div class="hl-ring" style="left:6.8%; top:41.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Pencil / Vector Brush (N / B)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Pencil / Vector Brush（鉛筆與向量筆刷）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">N / B</span></div>
+            <div class="ai-badge">對應 Ai：鉛筆工具 (N) / 筆刷工具 (B)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">手繪自由向量路徑與具筆壓感應的向量筆刷，長按右下角小三角形可展開子工具群組。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>10 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（8/15）：Knife Tool（美工刀工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 08</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Knife Tool（美工刀工具）" />
+            <div class="hl-ring" style="left:6.8%; top:44.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Knife Tool (K)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Knife Tool（美工刀工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">K</span></div>
+            <div class="ai-badge">對應 Ai：美工刀 / 剪刀工具</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">直接劃過向量形狀或開放路徑，將其精準切開為多個獨立可編輯的向量物件。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>11 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（9/15）：Fill Tool（漸層填色工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 09</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Fill Tool（漸層填色工具）" />
+            <div class="hl-ring" style="left:6.8%; top:47.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Fill Tool (G)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Fill Tool（漸層填色工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">G</span></div>
+            <div class="ai-badge">對應 Ai：漸層工具 (G)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">在物件上直接拉出線性、放射狀、橢圓或錐形漸層，亦可套用點陣材質填色。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>12 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（10/15）：幾何形狀群組（Shapes）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 10</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - 幾何形狀群組（Shapes）" />
+            <div class="hl-ring" style="left:6.8%; top:50.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">幾何形狀群組 (M / U)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">幾何形狀群組（Shapes）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">M / U</span></div>
+            <div class="ai-badge">對應 Ai：矩形 / 圓形 / 星形工具</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">內建 20+ 種可隨時調整參數的智慧幾何形狀（矩形、圓形、齒輪、星形、對話框等）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>13 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（11/15）：Vector Flood Fill（向量即時上色）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 11</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Vector Flood Fill（向量即時上色）" />
+            <div class="hl-ring" style="left:6.8%; top:53.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Vector Flood Fill (R)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Vector Flood Fill（向量即時上色）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">R</span></div>
+            <div class="ai-badge">對應 Ai：即時上色油漆桶 (K)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">點擊線稿中的任何封閉區域，自動填色並生成獨立向量形狀，極適合插畫快速上色。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>14 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（12/15）：Artistic / Frame Text（文字工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 12</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Artistic / Frame Text（文字工具）" />
+            <div class="hl-ring" style="left:6.8%; top:56.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Artistic / Frame Text (T)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Artistic / Frame Text（文字工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">T</span></div>
+            <div class="ai-badge">對應 Ai：文字工具 (T)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">明確區分為標題用「藝術文字」（拉框等比縮放字級）與段落用「框文字」（自動換行排版）。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>15 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（13/15）：Place Image / Vector Crop（置入與裁切）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 13</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Place Image / Vector Crop（置入與裁切）" />
+            <div class="hl-ring" style="left:6.8%; top:59.8%; width:3.3%; height:6.8%;">
+              <span class="hl-label">Place Image / Vector Crop (無預設)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Place Image / Vector Crop（置入與裁切）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">無預設</span></div>
+            <div class="ai-badge">對應 Ai：置入圖片 / 裁切圖片</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">快速匯入外部圖片素材，並使用 Vector Crop Tool 進行非破壞性向量裁切。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>16 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（14/15）：Color Picker（滴管工具）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 14</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - Color Picker（滴管工具）" />
+            <div class="hl-ring" style="left:6.8%; top:68.8%; width:3.3%; height:4.4%;">
+              <span class="hl-label">Color Picker (I)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">Color Picker（滴管工具）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">I</span></div>
+            <div class="ai-badge">對應 Ai：滴管工具 (I)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">吸取畫布或螢幕上任意位置的顏色並套用至物件填色或筆畫。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>17 / 21</span>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="slide-header">
+      <h2>左側工具面板（15/15）：View / Zoom Tool（手形與縮放）</h2>
+      <span class="tag">LEFT TOOLS PANEL • TOOL 15</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide">
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方介面截圖 - View / Zoom Tool（手形與縮放）" />
+            <div class="hl-ring" style="left:6.8%; top:71.8%; width:3.3%; height:6.4%;">
+              <span class="hl-label">View / Zoom Tool (H / Z)</span>
+            </div>
+          </div>
+          <div class="src-note">📸 官方實景截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — User Interface</a> ｜ <a href="https://www.affinity.studio/help/panels-tools-panel/">Tools Panel 官方文件</a></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <div class="card" style="border-left:5px solid #ff2e63;">
+            <div style="font-size:12px;color:#9aa6c4;margin-bottom:4px;">工具名稱</div>
+            <h3 style="color:#ffffff;font-size:22px;margin-bottom:10px;">View / Zoom Tool（手形與縮放）</h3>
+            <div style="font-size:14px;margin-bottom:10px;">預設快捷鍵：<span class="kbd" style="font-size:15px;padding:3px 10px;">H / Z</span></div>
+            <div class="ai-badge">對應 Ai：手形工具 (H) / 縮放工具 (Z)</div>
+          </div>
+          <div class="card">
+            <h3 style="font-size:16px;margin-bottom:8px;">功能說明與實戰要點</h3>
+            <p style="font-size:15px;line-height:1.7;">平移畫布與流暢硬體加速縮放；按住快捷鍵不放可暫時切換工具，放開即自動還原。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>18 / 21</span>
+    </div>
+  </section>
+
+
+  <!-- SLIDE 19: AI TO AFFINITY MAPPING WITH SCREENSHOT -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>Adobe Illustrator → Canva Affinity 核心功能對照表</h2>
+      <span class="tag">FEATURE MAPPING</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-tool-slide" style="grid-template-columns:1.35fr 1fr;">
+        <table>
+          <thead>
+            <tr><th>Adobe Illustrator</th><th>Canva Affinity</th><th>位置 / 快捷鍵</th><th>操作重點</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="ai">路徑管理員 Pathfinder</td><td class="af">Geometry / Compound</td><td>上方 C 區</td><td>按住 <span class="kbd">Alt/Option</span> 點擊為非破壞性複合形狀。</td></tr>
+            <tr><td class="ai">剪裁遮色片 (Ctrl+7)</td><td class="af">圖層巢狀拖曳 / Mask</td><td>右側 G 區 Layers</td><td>圖片拖至形狀內層縮排處，或右鍵 Mask to Below。</td></tr>
+            <tr><td class="ai">形狀建立程式 (Shift+M)</td><td class="af">Shape Builder Tool</td><td>左側 F 區 <span class="kbd">S</span></td><td>選取多形狀按 S，拖曳合併或減去區域。</td></tr>
+            <tr><td class="ai">即時上色油漆桶 (K)</td><td class="af">Vector Flood Fill</td><td>左側 F 區 <span class="kbd">R</span></td><td>點擊封閉線稿區域自動生成獨立向量形狀。</td></tr>
+            <tr><td class="ai">外框筆畫 Outline Stroke</td><td class="af">Expand Stroke</td><td>Vector &gt; Expand Stroke</td><td>將線條筆畫轉為封閉的填色向量外框。</td></tr>
+            <tr><td class="ai">建立外框 (Shift+Ctrl+O)</td><td class="af">Convert to Curves</td><td><span class="kbd">Ctrl/Cmd + Enter</span></td><td>將文字或智慧形狀轉為可編輯向量曲線。</td></tr>
+            <tr><td class="ai">影像描圖 Image Trace</td><td class="af">Image Trace</td><td>Vector &gt; Image Trace</td><td>於 Vector 選單將點陣圖片自動向量化。</td></tr>
+          </tbody>
+        </table>
+        <div>
+          <div class="shot-wrap">
+            <img src="assets/official_ui_0.png" alt="Affinity 官方主介面位置對照" />
+          </div>
+          <div class="src-note">📸 截圖來源：<a href="https://www.affinity.studio/help/workspace-interface/">Affinity Help — Interface</a></div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>19 / 21</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 20: 4 GOTCHAS -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>Ai 老手最容易卡關的 4 個操作差異</h2>
+      <span class="tag">WORKFLOW DIFFERENCES</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card"><h3>1. 剪裁遮色片靠「圖層拖曳」而非 Ctrl+7</h3><p>在右側 Layers 面板（截圖 G 區）將圖片拖進形狀下方出現<strong>縮排藍線</strong>即為剪裁（Clipping）；拖到縮圖上出現垂直短藍線即為遮罩（Masking）。</p></div>
+        <div class="card"><h3>2. 文字工具明確分為兩種</h3><p><strong>Artistic Text（藝術文字）</strong>拉動控制點會等比縮放字級，適合標題與 Logo；<strong>Frame Text（框文字）</strong>拉動外框只改變文字框並自動換行，適合段落。</p></div>
+        <div class="card"><h3>3. 預設 Shift 鍵等比縮放行為不同</h3><p>Affinity 對圖片與文字預設自動等比（免按 Shift），對幾何形狀需按 Shift。可至 <strong>Settings &gt; Tools &gt; Move Tool Aspect Constrain</strong> 改回與 Ai 一致。</p></div>
+        <div class="card"><h3>4. 免開 Photoshop 即可混合點陣筆刷</h3><p>在 Vector 畫完形狀後，直接點左上角（截圖 B 區）切換至 <strong>Pixel Studio</strong>，即可在向量形狀內層直接刷上柔邊陰影或水彩材質。</p></div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>20 / 21</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 21: PROS & CONS + SOURCES -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>Canva Affinity vs. Adobe Illustrator 優劣勢與官方來源</h2>
+      <span class="tag">COMPARISON &amp; SOURCES</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2" style="margin-bottom:14px;">
+        <div class="card good">
+          <h3>✅ 優於 Adobe Illustrator</h3>
+          <ul>
+            <li><strong>三合一無縫工作流</strong>：Vector + Pixel + Layout 單一視窗搞定。</li>
+            <li><strong>極致流暢效能</strong>：硬體加速縮放流暢，對一般筆電極友善。</li>
+            <li><strong>核心免費無訂閱壓力</strong>：個人核心功能免費（進階 AI 才需付費）。</li>
+            <li><strong>Canva Brand Kits 整合</strong>：直接取用品牌色票與字體資產。</li>
+          </ul>
+        </div>
+        <div class="card warn">
+          <h3>⚠️ 目前不足或弱於 Adobe Illustrator</h3>
+          <ul>
+            <li><strong>無法原生儲存 .ai 檔</strong>：可匯入含 PDF 相容資料的 .ai 並輸出 PDF/SVG，但印刷廠硬性要求 .ai 時仍以 Ai 為準。</li>
+            <li><strong>高階印前分色與外掛生態</strong>：商業包裝分色預覽與第三方外掛仍以 Ai 較成熟。</li>
+            <li><strong>特化向量深度</strong>：複雜影像描圖、漸層網格與 3D 材質仍以 Ai 較深厚。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="padding:12px 18px;">
+        <div style="font-size:13px;font-weight:700;color:#00c4cc;margin-bottom:4px;">🔗 官方截圖與資料來源總覽（PDF 內皆可直接點擊開啟）</div>
+        <div style="font-size:12px;color:#cbd5e1;">
+          • 主介面截圖：<a href="https://www.affinity.studio/help/workspace-interface/">https://www.affinity.studio/help/workspace-interface/</a> &nbsp;|&nbsp;
+          • 工具面板：<a href="https://www.affinity.studio/help/panels-tools-panel/">https://www.affinity.studio/help/panels-tools-panel/</a> &nbsp;|&nbsp;
+          • Studios 架構：<a href="https://www.affinity.studio/help/workspace-about-studios/">https://www.affinity.studio/help/workspace-about-studios/</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Canva Affinity 使用者教學指南（官方實景截圖版）</span><span>21 / 21</span>
+    </div>
+  </section>
+
+</body>
+</html>
